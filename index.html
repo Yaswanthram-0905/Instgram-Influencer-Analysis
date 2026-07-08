@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Influence Desk — Instagram Influencer Analysis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F1F3F7;
+    --surface:#FFFFFF;
+    --surface-2:#E7EAF0;
+    --ink:#171923;
+    --ink-muted:#6B7280;
+    --line:#D8DCE3;
+
+    --n-education:#4361EE;
+    --n-fitness:#F72585;
+    --n-skincare:#17B6C9;
+    --n-technology:#7209B7;
+    --n-fashion:#E8871E;
+    --n-health:#2A9D8F;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    -webkit-font-smoothing:antialiased;
+    line-height:1.5;
+  }
+  ::selection{background:var(--ink); color:var(--paper);}
+
+  .mono{font-family:'IBM Plex Mono', monospace;}
+  .display{font-family:'Space Grotesk', sans-serif;}
+
+  a{color:inherit;}
+
+  .wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  /* ===== NAV ===== */
+  nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(241,243,247,0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height:64px;
+  }
+  .brand{
+    display:flex; align-items:center; gap:10px;
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:600;
+    font-size:15px;
+    letter-spacing:0.01em;
+  }
+  .brand-mark{
+    width:20px; height:20px;
+    border-radius:5px;
+    background:conic-gradient(from 200deg, var(--n-education), var(--n-fitness), var(--n-skincare), var(--n-technology), var(--n-fashion), var(--n-health), var(--n-education));
+    flex-shrink:0;
+  }
+  .live-pill{
+    display:flex; align-items:center; gap:7px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--ink-muted);
+    border:1px solid var(--line);
+    padding:6px 12px;
+    border-radius:100px;
+    background:var(--surface);
+  }
+  .live-dot{
+    width:7px; height:7px; border-radius:50%;
+    background:#E0245E;
+    box-shadow:0 0 0 0 rgba(224,36,94,0.5);
+    animation:pulse 2.2s infinite;
+  }
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(224,36,94,0.45);}
+    70%{box-shadow:0 0 0 7px rgba(224,36,94,0);}
+    100%{box-shadow:0 0 0 0 rgba(224,36,94,0);}
+  }
+
+  /* ===== HERO ===== */
+  header.hero{
+    padding:72px 0 40px;
+    border-bottom:1px solid var(--line);
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.10em;
+    text-transform:uppercase;
+    color:var(--ink-muted);
+    margin-bottom:18px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:24px; height:1px;
+    background:var(--ink-muted);
+  }
+  h1{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:600;
+    font-size:clamp(34px, 5.2vw, 60px);
+    line-height:1.04;
+    letter-spacing:-0.01em;
+    max-width:15ch;
+  }
+  h1 em{
+    font-style:normal;
+    color:var(--ink);
+    background:linear-gradient(180deg, transparent 62%, #FFD86B 62%);
+  }
+  .hero-sub{
+    margin-top:22px;
+    max-width:56ch;
+    font-size:16.5px;
+    color:var(--ink-muted);
+  }
+
+  .stat-row{
+    margin-top:44px;
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:0;
+    border-top:1px solid var(--line);
+  }
+  .stat{
+    padding:20px 22px 4px 0;
+    border-right:1px solid var(--line);
+  }
+  .stat:last-child{border-right:none;}
+  .stat-num{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:28px;
+    font-weight:500;
+  }
+  .stat-label{
+    margin-top:6px;
+    font-size:12.5px;
+    color:var(--ink-muted);
+  }
+
+  /* ===== NICHE SPECTRUM (signature) ===== */
+  .spectrum-block{
+    padding:40px 0 64px;
+    border-bottom:1px solid var(--line);
+  }
+  .spectrum-head{
+    display:flex; justify-content:space-between; align-items:baseline;
+    margin-bottom:16px;
+    flex-wrap:wrap; gap:8px;
+  }
+  .section-title{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:600;
+    font-size:19px;
+  }
+  .section-note{
+    font-size:12.5px; color:var(--ink-muted);
+    font-family:'IBM Plex Mono', monospace;
+  }
+  .spectrum-bar{
+    display:flex; width:100%; height:52px;
+    border-radius:8px; overflow:hidden;
+    border:1px solid var(--line);
+  }
+  .spectrum-seg{
+    display:flex; align-items:center; justify-content:center;
+    color:#fff;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    cursor:pointer;
+    transition:opacity 0.25s ease, filter .25s ease;
+    position:relative;
+    min-width:34px;
+    white-space:nowrap;
+    overflow:hidden;
+  }
+  .spectrum-seg span{padding:0 6px;}
+  .spectrum-seg.dim{opacity:0.28;}
+  .spectrum-legend{
+    display:flex; flex-wrap:wrap; gap:10px 18px;
+    margin-top:18px;
+  }
+  .chip{
+    display:flex; align-items:center; gap:7px;
+    font-size:13px;
+    padding:6px 4px;
+    cursor:pointer;
+    border:none;
+    background:none;
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    opacity:1;
+    transition:opacity .2s ease;
+  }
+  .chip.dim{opacity:0.35;}
+  .chip-dot{width:9px; height:9px; border-radius:50%; flex-shrink:0;}
+  .chip .count{color:var(--ink-muted); font-family:'IBM Plex Mono', monospace; font-size:12px;}
+
+  /* ===== PIPELINE ===== */
+  .pipeline{
+    padding:56px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .pipeline-row{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:24px;
+    margin-top:28px;
+  }
+  .pipe-step{
+    border-top:2px solid var(--ink);
+    padding-top:14px;
+  }
+  .pipe-index{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px; color:var(--ink-muted);
+  }
+  .pipe-title{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:600;
+    font-size:16.5px;
+    margin-top:6px;
+  }
+  .pipe-desc{
+    margin-top:8px;
+    font-size:13.5px;
+    color:var(--ink-muted);
+  }
+
+  /* ===== SECTIONS GENERIC ===== */
+  section.block{
+    padding:64px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .block-head{
+    display:flex; justify-content:space-between; align-items:flex-end;
+    flex-wrap:wrap; gap:16px;
+    margin-bottom:28px;
+  }
+  .block-title{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:600;
+    font-size:26px;
+  }
+  .block-sub{
+    margin-top:8px;
+    font-size:14px;
+    color:var(--ink-muted);
+    max-width:60ch;
+  }
+
+  /* ===== SCATTER ===== */
+  .scatter-panel{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:24px;
+  }
+  .filter-row{
+    display:flex; flex-wrap:wrap; gap:8px;
+    margin-bottom:18px;
+  }
+  .filter-btn{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    padding:7px 13px;
+    border-radius:100px;
+    border:1px solid var(--line);
+    background:var(--surface);
+    color:var(--ink-muted);
+    cursor:pointer;
+    display:flex; align-items:center; gap:7px;
+    transition:all .15s ease;
+  }
+  .filter-btn.active{
+    background:var(--ink);
+    color:var(--paper);
+    border-color:var(--ink);
+  }
+  .filter-btn .dot{width:7px; height:7px; border-radius:50%;}
+  #scatterSvg{width:100%; height:auto; display:block;}
+  .scatter-dot{
+    transition:opacity .2s ease, r .15s ease;
+    cursor:pointer;
+  }
+  .scatter-dot.dim{opacity:0.08;}
+  .axis-label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    fill:var(--ink-muted);
+  }
+  .tooltip{
+    position:absolute;
+    pointer-events:none;
+    background:var(--ink);
+    color:var(--paper);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    padding:9px 12px;
+    border-radius:6px;
+    line-height:1.5;
+    opacity:0;
+    transition:opacity .12s ease;
+    z-index:20;
+    white-space:nowrap;
+  }
+
+  /* ===== CORRELATION ===== */
+  .corr-wrap{overflow-x:auto;}
+  table.corr{
+    border-collapse:collapse;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    min-width:640px;
+  }
+  table.corr th, table.corr td{
+    text-align:center;
+    padding:11px 13px;
+    border:1px solid var(--surface);
+  }
+  table.corr th{
+    font-weight:500;
+    color:var(--ink-muted);
+    background:transparent;
+    font-size:11px;
+  }
+  table.corr th.row-label{
+    text-align:right;
+    padding-right:14px;
+  }
+  .corr-note{
+    margin-top:16px;
+    font-size:13.5px;
+    color:var(--ink-muted);
+    max-width:70ch;
+  }
+
+  /* ===== LEADERBOARD ===== */
+  .lb-table-wrap{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:10px;
+    overflow:hidden;
+  }
+  table.lb{
+    width:100%;
+    border-collapse:collapse;
+    font-size:13.5px;
+  }
+  table.lb thead th{
+    text-align:left;
+    padding:13px 16px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+    color:var(--ink-muted);
+    border-bottom:1px solid var(--line);
+    cursor:pointer;
+    white-space:nowrap;
+  }
+  table.lb thead th:hover{color:var(--ink);}
+  table.lb tbody td{
+    padding:13px 16px;
+    border-bottom:1px solid var(--surface-2);
+    font-family:'IBM Plex Mono', monospace;
+  }
+  table.lb tbody tr:last-child td{border-bottom:none;}
+  table.lb tbody tr{transition:background .12s ease;}
+  table.lb tbody tr:hover{background:var(--surface-2);}
+  .rank-num{color:var(--ink-muted);}
+  td.id-cell{font-family:'Inter', sans-serif; font-weight:500;}
+  .niche-tag{
+    display:inline-flex; align-items:center; gap:6px;
+    font-family:'Inter', sans-serif;
+    font-size:12.5px;
+    padding:3px 9px 3px 6px;
+    border-radius:100px;
+    background:var(--surface-2);
+  }
+  .niche-tag .d{width:7px; height:7px; border-radius:50%;}
+  .money{font-weight:600;}
+
+  /* ===== FOOTER ===== */
+  footer{
+    padding:48px 0 60px;
+  }
+  .footer-row{
+    display:flex; justify-content:space-between; align-items:flex-start;
+    flex-wrap:wrap; gap:24px;
+  }
+  .stack-list{
+    display:flex; flex-wrap:wrap; gap:8px;
+    margin-top:12px;
+  }
+  .stack-item{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    padding:5px 10px;
+    border:1px solid var(--line);
+    border-radius:5px;
+    color:var(--ink-muted);
+  }
+  footer .author{
+    font-size:13px; color:var(--ink-muted);
+    text-align:right;
+  }
+  footer .author strong{color:var(--ink); font-family:'Space Grotesk', sans-serif;}
+
+  @media (max-width:860px){
+    .stat-row{grid-template-columns:repeat(2, 1fr);}
+    .stat:nth-child(2){border-right:none;}
+    .pipeline-row{grid-template-columns:repeat(2, 1fr);}
+    .wrap{padding:0 20px;}
+    footer .footer-row{flex-direction:column;}
+    footer .author{text-align:left;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand"><span class="brand-mark"></span>INFLUENCE DESK</div>
+    <div class="live-pill"><span class="live-dot"></span>Live · 424 profiles analyzed</div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Instagram Influencer Analysis</div>
+    <h1>Who actually <em>earns</em> the engagement?</h1>
+    <p class="hero-sub">A data pipeline that generates, cleans, and scores 500 synthetic Instagram creator profiles across six niches — then ranks the top performers and estimates what a brand deal is worth.</p>
+
+    <div class="stat-row">
+      <div class="stat">
+        <div class="stat-num" id="statClean">—</div>
+        <div class="stat-label">Clean profiles analyzed (of 500 raw)</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" id="statEngagement">—</div>
+        <div class="stat-label">Median engagement rate</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" id="statCorr">0.98</div>
+        <div class="stat-label">Correlation: engagement ↔ influencer score</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" id="statMax">—</div>
+        <div class="stat-label">Top expected brand-deal payout</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="spectrum-block">
+  <div class="wrap">
+    <div class="spectrum-head">
+      <div class="section-title">Sample composition, by niche</div>
+      <div class="section-note">click a segment to filter the whole page</div>
+    </div>
+    <div class="spectrum-bar" id="spectrumBar"></div>
+    <div class="spectrum-legend" id="spectrumLegend"></div>
+  </div>
+</section>
+
+<section class="pipeline">
+  <div class="wrap">
+    <div class="section-title">How the score is built</div>
+    <div class="pipeline-row">
+      <div class="pipe-step">
+        <div class="pipe-index">01 — generate</div>
+        <div class="pipe-title">Synthesize profiles</div>
+        <div class="pipe-desc">500 creators simulated with realistic follower, like, comment, and authenticity ranges across 6 niches; ~5% of fields nulled to mimic messy real-world exports.</div>
+      </div>
+      <div class="pipe-step">
+        <div class="pipe-index">02 — clean</div>
+        <div class="pipe-title">Drop incomplete rows</div>
+        <div class="pipe-desc">Rows with any missing field are removed, leaving 424 complete profiles for scoring and comparison.</div>
+      </div>
+      <div class="pipe-step">
+        <div class="pipe-index">03 — score</div>
+        <div class="pipe-title">Weight engagement + authenticity</div>
+        <div class="pipe-desc">Influencer_Score = 0.6 × Engagement_Rate + 0.4 × Authenticity_Score. Promotions_Rate blends this with follower reach via min-max scaling.</div>
+      </div>
+      <div class="pipe-step">
+        <div class="pipe-index">04 — rank</div>
+        <div class="pipe-title">Estimate brand-deal value</div>
+        <div class="pipe-desc">Top 5 per niche ranked by score, then Expected_Money is scaled from reach × engagement × score × promotions rate.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="scatter-section">
+  <div class="wrap">
+    <div class="block-head">
+      <div>
+        <div class="block-title">Reach vs. engagement</div>
+        <div class="block-sub">Every clean profile, plotted by follower count (log scale) against engagement rate. Dot size and color intensity track Influencer_Score. Notice the pattern: engagement falls off hard once an account passes ~100K followers.</div>
+      </div>
+    </div>
+    <div class="scatter-panel">
+      <div class="filter-row" id="scatterFilters"></div>
+      <div style="position:relative;">
+        <svg id="scatterSvg" viewBox="0 0 1080 460"></svg>
+        <div class="tooltip" id="tooltip"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="corr-section">
+  <div class="wrap">
+    <div class="block-head">
+      <div>
+        <div class="block-title">Correlation matrix</div>
+        <div class="block-sub">Pearson correlation across the seven numeric metrics, computed on the 424 clean profiles.</div>
+      </div>
+    </div>
+    <div class="corr-wrap">
+      <table class="corr" id="corrTable"></table>
+    </div>
+    <p class="corr-note">Engagement rate and Influencer Score move almost in lockstep (0.98) — expected, since the score formula is built directly from engagement. Followers correlates negatively with both (−0.37 to −0.39): the biggest accounts in this sample post the weakest engagement.</p>
+  </div>
+</section>
+
+<section class="block" id="leaderboard-section">
+  <div class="wrap">
+    <div class="block-head">
+      <div>
+        <div class="block-title">Top 5 per niche</div>
+        <div class="block-sub">Ranked by Influencer_Score, then Promotions_Rate, within each niche. Expected_Money is a relative estimate, not a real quote.</div>
+      </div>
+    </div>
+    <div class="filter-row" id="lbFilters"></div>
+    <div class="lb-table-wrap">
+      <table class="lb">
+        <thead>
+          <tr>
+            <th data-key="rank">#</th>
+            <th data-key="Influencer_ID">Influencer</th>
+            <th data-key="Niche">Niche</th>
+            <th data-key="Followers">Followers</th>
+            <th data-key="Engagement_Rate">Engagement</th>
+            <th data-key="Influencer_Score">Score</th>
+            <th data-key="Promotions_Rate">Promo rate</th>
+            <th data-key="Expected_Money">Expected $</th>
+          </tr>
+        </thead>
+        <tbody id="lbBody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-row">
+      <div>
+        <div class="section-title">Built with</div>
+        <div class="stack-list">
+          <span class="stack-item">Python</span>
+          <span class="stack-item">Pandas</span>
+          <span class="stack-item">NumPy</span>
+          <span class="stack-item">Scikit-learn</span>
+          <span class="stack-item">Matplotlib</span>
+          <span class="stack-item">Seaborn</span>
+          <span class="stack-item">Jupyter</span>
+        </div>
+      </div>
+      <div class="author">
+        <strong>Yash Ram</strong><br>
+        B.Tech Information Technology<br>
+        Instagram Influencer Analysis — data project
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+const NICHE_COLORS = {
+  "Education":"#4361EE",
+  "Fitness":"#F72585",
+  "Skincare":"#17B6C9",
+  "Technology":"#7209B7",
+  "Fashion":"#E8871E",
+  "Health":"#2A9D8F"
+};
+
+const SUMMARY = {"total_raw": 500, "total_clean": 424, "avg_engagement": 0.163, "median_engagement": 0.0523, "avg_followers": 512091, "avg_influencer_score": 0.3954, "max_influencer_score": 3.5376, "niches": ["Education", "Fashion", "Fitness", "Health", "Skincare", "Technology"]};
+const NICHE_COUNTS = {"Technology": 81, "Education": 77, "Health": 74, "Skincare": 65, "Fashion": 64, "Fitness": 63};
+const SCATTER_DATA = [{"Influencer_ID": "influencer_1", "Niche": "Technology", "Followers": 460968, "Engagement_Rate": 0.0514, "Influencer_Score": 0.2628}, {"Influencer_ID": "influencer_2", "Niche": "Fashion", "Followers": 323717, "Engagement_Rate": 0.078, "Influencer_Score": 0.2508}, {"Influencer_ID": "influencer_3", "Niche": "Skincare", "Followers": 64101, "Engagement_Rate": 0.7555, "Influencer_Score": 0.7853}, {"Influencer_ID": "influencer_4", "Niche": "Fashion", "Followers": 500972, "Engagement_Rate": 0.0827, "Influencer_Score": 0.3176}, {"Influencer_ID": "influencer_5", "Niche": "Fashion", "Followers": 293790, "Engagement_Rate": 0.1279, "Influencer_Score": 0.3848}, {"Influencer_ID": "influencer_6", "Niche": "Fitness", "Followers": 895617, "Engagement_Rate": 0.026, "Influencer_Score": 0.3156}, {"Influencer_ID": "influencer_7", "Niche": "Skincare", "Followers": 552337, "Engagement_Rate": 0.029, "Influencer_Score": 0.2334}, {"Influencer_ID": "influencer_8", "Niche": "Skincare", "Followers": 739965, "Engagement_Rate": 0.0592, "Influencer_Score": 0.3155}, {"Influencer_ID": "influencer_9", "Niche": "Skincare", "Followers": 365260, "Engagement_Rate": 0.1132, "Influencer_Score": 0.3119}, {"Influencer_ID": "influencer_10", "Niche": "Fashion", "Followers": 888811, "Engagement_Rate": 0.0192, "Influencer_Score": 0.2955}, {"Influencer_ID": "influencer_11", "Niche": "Technology", "Followers": 597673, "Engagement_Rate": 0.0351, "Influencer_Score": 0.261}, {"Influencer_ID": "influencer_12", "Niche": "Skincare", "Followers": 655419, "Engagement_Rate": 0.0496, "Influencer_Score": 0.3977}, {"Influencer_ID": "influencer_13", "Niche": "Health", "Followers": 438374, "Engagement_Rate": 0.1019, "Influencer_Score": 0.2971}, {"Influencer_ID": "influencer_14", "Niche": "Fashion", "Followers": 725777, "Engagement_Rate": 0.0369, "Influencer_Score": 0.4141}, {"Influencer_ID": "influencer_15", "Niche": "Fitness", "Followers": 552577, "Engagement_Rate": 0.0924, "Influencer_Score": 0.3394}, {"Influencer_ID": "influencer_16", "Niche": "Technology", "Followers": 377370, "Engagement_Rate": 0.0489, "Influencer_Score": 0.3974}, {"Influencer_ID": "influencer_17", "Niche": "Health", "Followers": 892225, "Engagement_Rate": 0.0273, "Influencer_Score": 0.3404}, {"Influencer_ID": "influencer_18", "Niche": "Health", "Followers": 276967, "Engagement_Rate": 0.102, "Influencer_Score": 0.4092}, {"Influencer_ID": "influencer_19", "Niche": "Fitness", "Followers": 196232, "Engagement_Rate": 0.0757, "Influencer_Score": 0.3974}, {"Influencer_ID": "influencer_20", "Niche": "Technology", "Followers": 309119, "Engagement_Rate": 0.0754, "Influencer_Score": 0.3452}, {"Influencer_ID": "influencer_21", "Niche": "Fashion", "Followers": 14540, "Engagement_Rate": 0.3992, "Influencer_Score": 0.5475}, {"Influencer_ID": "influencer_22", "Niche": "Education", "Followers": 545652, "Engagement_Rate": 0.0848, "Influencer_Score": 0.3549}, {"Influencer_ID": "influencer_23", "Niche": "Technology", "Followers": 402827, "Engagement_Rate": 0.0305, "Influencer_Score": 0.3343}, {"Influencer_ID": "influencer_24", "Niche": "Fitness", "Followers": 556951, "Engagement_Rate": 0.0875, "Influencer_Score": 0.2565}, {"Influencer_ID": "influencer_27", "Niche": "Technology", "Followers": 371326, "Engagement_Rate": 0.0933, "Influencer_Score": 0.376}, {"Influencer_ID": "influencer_28", "Niche": "Education", "Followers": 691337, "Engagement_Rate": 0.0237, "Influencer_Score": 0.3742}, {"Influencer_ID": "influencer_29", "Niche": "Education", "Followers": 623992, "Engagement_Rate": 0.0287, "Influencer_Score": 0.3492}, {"Influencer_ID": "influencer_30", "Niche": "Skincare", "Followers": 54115, "Engagement_Rate": 0.4903, "Influencer_Score": 0.6942}, {"Influencer_ID": "influencer_31", "Niche": "Skincare", "Followers": 358151, "Engagement_Rate": 0.0097, "Influencer_Score": 0.2618}, {"Influencer_ID": "influencer_32", "Niche": "Fitness", "Followers": 748583, "Engagement_Rate": 0.0247, "Influencer_Score": 0.2868}, {"Influencer_ID": "influencer_33", "Niche": "Technology", "Followers": 196962, "Engagement_Rate": 0.02, "Influencer_Score": 0.288}, {"Influencer_ID": "influencer_34", "Niche": "Technology", "Followers": 726747, "Engagement_Rate": 0.0671, "Influencer_Score": 0.3323}, {"Influencer_ID": "influencer_35", "Niche": "Health", "Followers": 154143, "Engagement_Rate": 0.0883, "Influencer_Score": 0.421}, {"Influencer_ID": "influencer_36", "Niche": "Health", "Followers": 719635, "Engagement_Rate": 0.0447, "Influencer_Score": 0.2748}, {"Influencer_ID": "influencer_37", "Niche": "Health", "Followers": 994873, "Engagement_Rate": 0.0132, "Influencer_Score": 0.3639}, {"Influencer_ID": "influencer_38", "Niche": "Skincare", "Followers": 541226, "Engagement_Rate": 0.0117, "Influencer_Score": 0.287}, {"Influencer_ID": "influencer_39", "Niche": "Technology", "Followers": 957699, "Engagement_Rate": 0.0465, "Influencer_Score": 0.3479}, {"Influencer_ID": "influencer_41", "Niche": "Education", "Followers": 9000, "Engagement_Rate": 2.1018, "Influencer_Score": 1.5371}, {"Influencer_ID": "influencer_42", "Niche": "Skincare", "Followers": 730948, "Engagement_Rate": 0.0558, "Influencer_Score": 0.3375}, {"Influencer_ID": "influencer_43", "Niche": "Fashion", "Followers": 892474, "Engagement_Rate": 0.0055, "Influencer_Score": 0.2873}, {"Influencer_ID": "influencer_45", "Niche": "Fashion", "Followers": 256492, "Engagement_Rate": 0.1862, "Influencer_Score": 0.3997}, {"Influencer_ID": "influencer_46", "Niche": "Education", "Followers": 895123, "Engagement_Rate": 0.0073, "Influencer_Score": 0.2244}, {"Influencer_ID": "influencer_47", "Niche": "Fitness", "Followers": 504522, "Engagement_Rate": 0.0187, "Influencer_Score": 0.2912}, {"Influencer_ID": "influencer_48", "Niche": "Technology", "Followers": 496072, "Engagement_Rate": 0.0449, "Influencer_Score": 0.347}, {"Influencer_ID": "influencer_49", "Niche": "Education", "Followers": 43304, "Engagement_Rate": 0.4647, "Influencer_Score": 0.5948}, {"Influencer_ID": "influencer_50", "Niche": "Technology", "Followers": 509999, "Engagement_Rate": 0.0473, "Influencer_Score": 0.3604}, {"Influencer_ID": "influencer_51", "Niche": "Health", "Followers": 336593, "Engagement_Rate": 0.1285, "Influencer_Score": 0.2971}, {"Influencer_ID": "influencer_53", "Niche": "Fitness", "Followers": 156836, "Engagement_Rate": 0.2665, "Influencer_Score": 0.4239}, {"Influencer_ID": "influencer_54", "Niche": "Education", "Followers": 113940, "Engagement_Rate": 0.3714, "Influencer_Score": 0.5028}, {"Influencer_ID": "influencer_55", "Niche": "Fitness", "Followers": 829926, "Engagement_Rate": 0.033, "Influencer_Score": 0.3918}, {"Influencer_ID": "influencer_56", "Niche": "Fashion", "Followers": 270517, "Engagement_Rate": 0.1635, "Influencer_Score": 0.2981}, {"Influencer_ID": "influencer_57", "Niche": "Fitness", "Followers": 672521, "Engagement_Rate": 0.0524, "Influencer_Score": 0.3475}, {"Influencer_ID": "influencer_59", "Niche": "Technology", "Followers": 884090, "Engagement_Rate": 0.0542, "Influencer_Score": 0.3125}, {"Influencer_ID": "influencer_61", "Niche": "Technology", "Followers": 629674, "Engagement_Rate": 0.0651, "Influencer_Score": 0.287}, {"Influencer_ID": "influencer_63", "Niche": "Skincare", "Followers": 622296, "Engagement_Rate": 0.0168, "Influencer_Score": 0.2981}, {"Influencer_ID": "influencer_65", "Niche": "Education", "Followers": 554639, "Engagement_Rate": 0.0051, "Influencer_Score": 0.291}, {"Influencer_ID": "influencer_66", "Niche": "Technology", "Followers": 617956, "Engagement_Rate": 0.0553, "Influencer_Score": 0.3652}, {"Influencer_ID": "influencer_67", "Niche": "Fitness", "Followers": 643873, "Engagement_Rate": 0.0164, "Influencer_Score": 0.2378}, {"Influencer_ID": "influencer_68", "Niche": "Technology", "Followers": 937809, "Engagement_Rate": 0.0565, "Influencer_Score": 0.3219}, {"Influencer_ID": "influencer_69", "Niche": "Fitness", "Followers": 342497, "Engagement_Rate": 0.1439, "Influencer_Score": 0.4023}, {"Influencer_ID": "influencer_70", "Niche": "Health", "Followers": 212869, "Engagement_Rate": 0.042, "Influencer_Score": 0.4132}, {"Influencer_ID": "influencer_71", "Niche": "Health", "Followers": 70953, "Engagement_Rate": 0.5544, "Influencer_Score": 0.5846}, {"Influencer_ID": "influencer_72", "Niche": "Health", "Followers": 848890, "Engagement_Rate": 0.0061, "Influencer_Score": 0.2756}, {"Influencer_ID": "influencer_73", "Niche": "Fitness", "Followers": 505328, "Engagement_Rate": 0.0948, "Influencer_Score": 0.3329}, {"Influencer_ID": "influencer_74", "Niche": "Technology", "Followers": 811790, "Engagement_Rate": 0.0129, "Influencer_Score": 0.3277}, {"Influencer_ID": "influencer_75", "Niche": "Health", "Followers": 8267, "Engagement_Rate": 5.4427, "Influencer_Score": 3.5376}, {"Influencer_ID": "influencer_76", "Niche": "Fashion", "Followers": 87745, "Engagement_Rate": 0.1061, "Influencer_Score": 0.3716}, {"Influencer_ID": "influencer_77", "Niche": "Fitness", "Followers": 881020, "Engagement_Rate": 0.013, "Influencer_Score": 0.3638}, {"Influencer_ID": "influencer_78", "Niche": "Fitness", "Followers": 829945, "Engagement_Rate": 0.0251, "Influencer_Score": 0.355}, {"Influencer_ID": "influencer_79", "Niche": "Technology", "Followers": 162164, "Engagement_Rate": 0.1841, "Influencer_Score": 0.3984}, {"Influencer_ID": "influencer_80", "Niche": "Fitness", "Followers": 540626, "Engagement_Rate": 0.0126, "Influencer_Score": 0.3796}, {"Influencer_ID": "influencer_81", "Niche": "Fitness", "Followers": 136484, "Engagement_Rate": 0.2185, "Influencer_Score": 0.4431}, {"Influencer_ID": "influencer_82", "Niche": "Health", "Followers": 536831, "Engagement_Rate": 0.0342, "Influencer_Score": 0.3285}, {"Influencer_ID": "influencer_83", "Niche": "Technology", "Followers": 897323, "Engagement_Rate": 0.0191, "Influencer_Score": 0.2195}, {"Influencer_ID": "influencer_84", "Niche": "Health", "Followers": 956000, "Engagement_Rate": 0.0098, "Influencer_Score": 0.4019}, {"Influencer_ID": "influencer_85", "Niche": "Health", "Followers": 65692, "Engagement_Rate": 0.2431, "Influencer_Score": 0.3699}, {"Influencer_ID": "influencer_87", "Niche": "Education", "Followers": 228992, "Engagement_Rate": 0.1036, "Influencer_Score": 0.2742}, {"Influencer_ID": "influencer_88", "Niche": "Health", "Followers": 521771, "Engagement_Rate": 0.0209, "Influencer_Score": 0.3405}, {"Influencer_ID": "influencer_89", "Niche": "Fashion", "Followers": 835857, "Engagement_Rate": 0.0224, "Influencer_Score": 0.2574}, {"Influencer_ID": "influencer_90", "Niche": "Fashion", "Followers": 568044, "Engagement_Rate": 0.0678, "Influencer_Score": 0.2767}, {"Influencer_ID": "influencer_91", "Niche": "Fitness", "Followers": 548176, "Engagement_Rate": 0.0383, "Influencer_Score": 0.239}, {"Influencer_ID": "influencer_93", "Niche": "Fitness", "Followers": 838727, "Engagement_Rate": 0.0421, "Influencer_Score": 0.3413}, {"Influencer_ID": "influencer_94", "Niche": "Education", "Followers": 119352, "Engagement_Rate": 0.1173, "Influencer_Score": 0.4064}, {"Influencer_ID": "influencer_96", "Niche": "Technology", "Followers": 90999, "Engagement_Rate": 0.2348, "Influencer_Score": 0.4369}, {"Influencer_ID": "influencer_97", "Niche": "Technology", "Followers": 22955, "Engagement_Rate": 2.0755, "Influencer_Score": 1.5813}, {"Influencer_ID": "influencer_98", "Niche": "Fashion", "Followers": 829273, "Engagement_Rate": 0.0048, "Influencer_Score": 0.2069}, {"Influencer_ID": "influencer_99", "Niche": "Education", "Followers": 75640, "Engagement_Rate": 0.4164, "Influencer_Score": 0.5138}, {"Influencer_ID": "influencer_100", "Niche": "Fashion", "Followers": 201582, "Engagement_Rate": 0.1601, "Influencer_Score": 0.492}, {"Influencer_ID": "influencer_101", "Niche": "Fashion", "Followers": 957415, "Engagement_Rate": 0.0332, "Influencer_Score": 0.3359}, {"Influencer_ID": "influencer_102", "Niche": "Education", "Followers": 981535, "Engagement_Rate": 0.0022, "Influencer_Score": 0.2533}, {"Influencer_ID": "influencer_103", "Niche": "Education", "Followers": 749086, "Engagement_Rate": 0.013, "Influencer_Score": 0.3118}, {"Influencer_ID": "influencer_104", "Niche": "Education", "Followers": 405573, "Engagement_Rate": 0.0247, "Influencer_Score": 0.2828}, {"Influencer_ID": "influencer_105", "Niche": "Education", "Followers": 430695, "Engagement_Rate": 0.0734, "Influencer_Score": 0.352}, {"Influencer_ID": "influencer_106", "Niche": "Technology", "Followers": 66476, "Engagement_Rate": 0.1822, "Influencer_Score": 0.3333}, {"Influencer_ID": "influencer_107", "Niche": "Skincare", "Followers": 311955, "Engagement_Rate": 0.0466, "Influencer_Score": 0.256}, {"Influencer_ID": "influencer_108", "Niche": "Skincare", "Followers": 172280, "Engagement_Rate": 0.1071, "Influencer_Score": 0.2923}, {"Influencer_ID": "influencer_109", "Niche": "Education", "Followers": 680510, "Engagement_Rate": 0.0306, "Influencer_Score": 0.4064}, {"Influencer_ID": "influencer_110", "Niche": "Skincare", "Followers": 600468, "Engagement_Rate": 0.0529, "Influencer_Score": 0.3798}, {"Influencer_ID": "influencer_111", "Niche": "Skincare", "Followers": 703646, "Engagement_Rate": 0.0229, "Influencer_Score": 0.2457}, {"Influencer_ID": "influencer_112", "Niche": "Education", "Followers": 642144, "Engagement_Rate": 0.0412, "Influencer_Score": 0.2607}, {"Influencer_ID": "influencer_113", "Niche": "Skincare", "Followers": 859882, "Engagement_Rate": 0.0422, "Influencer_Score": 0.3733}, {"Influencer_ID": "influencer_115", "Niche": "Fitness", "Followers": 191141, "Engagement_Rate": 0.0649, "Influencer_Score": 0.2869}, {"Influencer_ID": "influencer_116", "Niche": "Fitness", "Followers": 903320, "Engagement_Rate": 0.0139, "Influencer_Score": 0.4003}, {"Influencer_ID": "influencer_117", "Niche": "Education", "Followers": 639736, "Engagement_Rate": 0.0635, "Influencer_Score": 0.2901}, {"Influencer_ID": "influencer_118", "Niche": "Technology", "Followers": 543685, "Engagement_Rate": 0.0321, "Influencer_Score": 0.3512}, {"Influencer_ID": "influencer_119", "Niche": "Education", "Followers": 964059, "Engagement_Rate": 0.0462, "Influencer_Score": 0.4237}, {"Influencer_ID": "influencer_120", "Niche": "Technology", "Followers": 183031, "Engagement_Rate": 0.1019, "Influencer_Score": 0.3371}, {"Influencer_ID": "influencer_121", "Niche": "Fitness", "Followers": 923232, "Engagement_Rate": 0.0328, "Influencer_Score": 0.2237}, {"Influencer_ID": "influencer_122", "Niche": "Education", "Followers": 973021, "Engagement_Rate": 0.0267, "Influencer_Score": 0.264}, {"Influencer_ID": "influencer_123", "Niche": "Health", "Followers": 124180, "Engagement_Rate": 0.3409, "Influencer_Score": 0.5725}, {"Influencer_ID": "influencer_124", "Niche": "Fashion", "Followers": 71234, "Engagement_Rate": 0.0198, "Influencer_Score": 0.3839}, {"Influencer_ID": "influencer_125", "Niche": "Skincare", "Followers": 569242, "Engagement_Rate": 0.0879, "Influencer_Score": 0.4047}, {"Influencer_ID": "influencer_126", "Niche": "Technology", "Followers": 183352, "Engagement_Rate": 0.1184, "Influencer_Score": 0.2951}, {"Influencer_ID": "influencer_127", "Niche": "Health", "Followers": 84459, "Engagement_Rate": 0.5602, "Influencer_Score": 0.6961}, {"Influencer_ID": "influencer_128", "Niche": "Skincare", "Followers": 414995, "Engagement_Rate": 0.0393, "Influencer_Score": 0.4076}, {"Influencer_ID": "influencer_129", "Niche": "Skincare", "Followers": 200004, "Engagement_Rate": 0.2136, "Influencer_Score": 0.4481}, {"Influencer_ID": "influencer_131", "Niche": "Skincare", "Followers": 946970, "Engagement_Rate": 0.0117, "Influencer_Score": 0.371}, {"Influencer_ID": "influencer_132", "Niche": "Fashion", "Followers": 959443, "Engagement_Rate": 0.0185, "Influencer_Score": 0.3431}, {"Influencer_ID": "influencer_134", "Niche": "Skincare", "Followers": 957774, "Engagement_Rate": 0.0496, "Influencer_Score": 0.2978}, {"Influencer_ID": "influencer_136", "Niche": "Fashion", "Followers": 480853, "Engagement_Rate": 0.0754, "Influencer_Score": 0.3652}, {"Influencer_ID": "influencer_137", "Niche": "Fitness", "Followers": 56934, "Engagement_Rate": 0.1242, "Influencer_Score": 0.3385}, {"Influencer_ID": "influencer_138", "Niche": "Health", "Followers": 725255, "Engagement_Rate": 0.0432, "Influencer_Score": 0.3979}, {"Influencer_ID": "influencer_140", "Niche": "Education", "Followers": 845530, "Engagement_Rate": 0.0317, "Influencer_Score": 0.371}, {"Influencer_ID": "influencer_141", "Niche": "Fitness", "Followers": 459137, "Engagement_Rate": 0.1094, "Influencer_Score": 0.2856}, {"Influencer_ID": "influencer_142", "Niche": "Fitness", "Followers": 10486, "Engagement_Rate": 4.667, "Influencer_Score": 3.0562}, {"Influencer_ID": "influencer_143", "Niche": "Technology", "Followers": 144407, "Engagement_Rate": 0.2606, "Influencer_Score": 0.3764}, {"Influencer_ID": "influencer_144", "Niche": "Fashion", "Followers": 878332, "Engagement_Rate": 0.0474, "Influencer_Score": 0.3604}, {"Influencer_ID": "influencer_145", "Niche": "Skincare", "Followers": 655308, "Engagement_Rate": 0.0099, "Influencer_Score": 0.358}, {"Influencer_ID": "influencer_147", "Niche": "Technology", "Followers": 225184, "Engagement_Rate": 0.066, "Influencer_Score": 0.3276}, {"Influencer_ID": "influencer_148", "Niche": "Fashion", "Followers": 671490, "Engagement_Rate": 0.0725, "Influencer_Score": 0.4235}, {"Influencer_ID": "influencer_149", "Niche": "Technology", "Followers": 354652, "Engagement_Rate": 0.131, "Influencer_Score": 0.4546}, {"Influencer_ID": "influencer_150", "Niche": "Health", "Followers": 766315, "Engagement_Rate": 0.0036, "Influencer_Score": 0.2662}, {"Influencer_ID": "influencer_151", "Niche": "Fashion", "Followers": 647612, "Engagement_Rate": 0.0095, "Influencer_Score": 0.3777}, {"Influencer_ID": "influencer_152", "Niche": "Fashion", "Followers": 327710, "Engagement_Rate": 0.0695, "Influencer_Score": 0.3177}, {"Influencer_ID": "influencer_153", "Niche": "Skincare", "Followers": 202775, "Engagement_Rate": 0.1822, "Influencer_Score": 0.3693}, {"Influencer_ID": "influencer_154", "Niche": "Fashion", "Followers": 294336, "Engagement_Rate": 0.1504, "Influencer_Score": 0.4183}, {"Influencer_ID": "influencer_155", "Niche": "Technology", "Followers": 792494, "Engagement_Rate": 0.0602, "Influencer_Score": 0.3001}, {"Influencer_ID": "influencer_157", "Niche": "Skincare", "Followers": 94780, "Engagement_Rate": 0.5344, "Influencer_Score": 0.6406}, {"Influencer_ID": "influencer_158", "Niche": "Skincare", "Followers": 157617, "Engagement_Rate": 0.0025, "Influencer_Score": 0.3135}, {"Influencer_ID": "influencer_159", "Niche": "Health", "Followers": 550977, "Engagement_Rate": 0.0368, "Influencer_Score": 0.2981}, {"Influencer_ID": "influencer_160", "Niche": "Technology", "Followers": 802606, "Engagement_Rate": 0.0303, "Influencer_Score": 0.3262}, {"Influencer_ID": "influencer_161", "Niche": "Fitness", "Followers": 355605, "Engagement_Rate": 0.0316, "Influencer_Score": 0.339}, {"Influencer_ID": "influencer_162", "Niche": "Fitness", "Followers": 917606, "Engagement_Rate": 0.0052, "Influencer_Score": 0.3111}, {"Influencer_ID": "influencer_163", "Niche": "Fashion", "Followers": 894465, "Engagement_Rate": 0.0495, "Influencer_Score": 0.3177}, {"Influencer_ID": "influencer_164", "Niche": "Health", "Followers": 538636, "Engagement_Rate": 0.0117, "Influencer_Score": 0.211}, {"Influencer_ID": "influencer_165", "Niche": "Education", "Followers": 946218, "Engagement_Rate": 0.0401, "Influencer_Score": 0.34}, {"Influencer_ID": "influencer_166", "Niche": "Fashion", "Followers": 43102, "Engagement_Rate": 0.3029, "Influencer_Score": 0.4138}, {"Influencer_ID": "influencer_167", "Niche": "Health", "Followers": 79460, "Engagement_Rate": 0.0747, "Influencer_Score": 0.3728}, {"Influencer_ID": "influencer_169", "Niche": "Technology", "Followers": 94930, "Engagement_Rate": 0.2432, "Influencer_Score": 0.4459}, {"Influencer_ID": "influencer_170", "Niche": "Technology", "Followers": 536089, "Engagement_Rate": 0.0554, "Influencer_Score": 0.3412}, {"Influencer_ID": "influencer_171", "Niche": "Technology", "Followers": 632438, "Engagement_Rate": 0.0282, "Influencer_Score": 0.4089}, {"Influencer_ID": "influencer_172", "Niche": "Technology", "Followers": 732627, "Engagement_Rate": 0.0458, "Influencer_Score": 0.3955}, {"Influencer_ID": "influencer_173", "Niche": "Health", "Followers": 184208, "Engagement_Rate": 0.1471, "Influencer_Score": 0.4723}, {"Influencer_ID": "influencer_175", "Niche": "Skincare", "Followers": 218945, "Engagement_Rate": 0.1302, "Influencer_Score": 0.2981}, {"Influencer_ID": "influencer_177", "Niche": "Technology", "Followers": 732952, "Engagement_Rate": 0.0563, "Influencer_Score": 0.3378}, {"Influencer_ID": "influencer_178", "Niche": "Education", "Followers": 213124, "Engagement_Rate": 0.0882, "Influencer_Score": 0.3009}, {"Influencer_ID": "influencer_179", "Niche": "Health", "Followers": 442477, "Engagement_Rate": 0.0763, "Influencer_Score": 0.3418}, {"Influencer_ID": "influencer_181", "Niche": "Education", "Followers": 288821, "Engagement_Rate": 0.0045, "Influencer_Score": 0.3107}, {"Influencer_ID": "influencer_182", "Niche": "Education", "Followers": 182804, "Engagement_Rate": 0.2477, "Influencer_Score": 0.4966}, {"Influencer_ID": "influencer_183", "Niche": "Skincare", "Followers": 710703, "Engagement_Rate": 0.0057, "Influencer_Score": 0.3474}, {"Influencer_ID": "influencer_184", "Niche": "Health", "Followers": 44081, "Engagement_Rate": 0.2383, "Influencer_Score": 0.447}, {"Influencer_ID": "influencer_185", "Niche": "Education", "Followers": 723216, "Engagement_Rate": 0.0533, "Influencer_Score": 0.396}, {"Influencer_ID": "influencer_186", "Niche": "Technology", "Followers": 360249, "Engagement_Rate": 0.0262, "Influencer_Score": 0.3037}, {"Influencer_ID": "influencer_187", "Niche": "Fashion", "Followers": 224930, "Engagement_Rate": 0.0892, "Influencer_Score": 0.4335}, {"Influencer_ID": "influencer_188", "Niche": "Education", "Followers": 810497, "Engagement_Rate": 0.0161, "Influencer_Score": 0.2257}, {"Influencer_ID": "influencer_189", "Niche": "Skincare", "Followers": 522313, "Engagement_Rate": 0.0121, "Influencer_Score": 0.3993}, {"Influencer_ID": "influencer_190", "Niche": "Health", "Followers": 219532, "Engagement_Rate": 0.1719, "Influencer_Score": 0.4351}, {"Influencer_ID": "influencer_191", "Niche": "Skincare", "Followers": 617380, "Engagement_Rate": 0.0769, "Influencer_Score": 0.3221}, {"Influencer_ID": "influencer_192", "Niche": "Education", "Followers": 524332, "Engagement_Rate": 0.0116, "Influencer_Score": 0.2469}, {"Influencer_ID": "influencer_193", "Niche": "Health", "Followers": 321837, "Engagement_Rate": 0.074, "Influencer_Score": 0.3404}, {"Influencer_ID": "influencer_194", "Niche": "Fashion", "Followers": 294106, "Engagement_Rate": 0.0441, "Influencer_Score": 0.2665}, {"Influencer_ID": "influencer_196", "Niche": "Skincare", "Followers": 18807, "Engagement_Rate": 1.8183, "Influencer_Score": 1.415}, {"Influencer_ID": "influencer_198", "Niche": "Technology", "Followers": 162504, "Engagement_Rate": 0.1521, "Influencer_Score": 0.4273}, {"Influencer_ID": "influencer_201", "Niche": "Education", "Followers": 980358, "Engagement_Rate": 0.0268, "Influencer_Score": 0.3321}, {"Influencer_ID": "influencer_202", "Niche": "Technology", "Followers": 962766, "Engagement_Rate": 0.0012, "Influencer_Score": 0.2167}, {"Influencer_ID": "influencer_203", "Niche": "Education", "Followers": 697440, "Engagement_Rate": 0.062, "Influencer_Score": 0.3812}, {"Influencer_ID": "influencer_204", "Niche": "Health", "Followers": 399540, "Engagement_Rate": 0.0583, "Influencer_Score": 0.315}, {"Influencer_ID": "influencer_205", "Niche": "Education", "Followers": 882699, "Engagement_Rate": 0.0237, "Influencer_Score": 0.4102}, {"Influencer_ID": "influencer_206", "Niche": "Fitness", "Followers": 522923, "Engagement_Rate": 0.0305, "Influencer_Score": 0.3823}, {"Influencer_ID": "influencer_207", "Niche": "Technology", "Followers": 171981, "Engagement_Rate": 0.1024, "Influencer_Score": 0.3654}, {"Influencer_ID": "influencer_208", "Niche": "Technology", "Followers": 749699, "Engagement_Rate": 0.0258, "Influencer_Score": 0.2395}, {"Influencer_ID": "influencer_209", "Niche": "Health", "Followers": 24870, "Engagement_Rate": 1.8556, "Influencer_Score": 1.4854}, {"Influencer_ID": "influencer_210", "Niche": "Fitness", "Followers": 957082, "Engagement_Rate": 0.0134, "Influencer_Score": 0.368}, {"Influencer_ID": "influencer_211", "Niche": "Skincare", "Followers": 208196, "Engagement_Rate": 0.1504, "Influencer_Score": 0.3262}, {"Influencer_ID": "influencer_212", "Niche": "Education", "Followers": 253683, "Engagement_Rate": 0.1178, "Influencer_Score": 0.3307}, {"Influencer_ID": "influencer_213", "Niche": "Fashion", "Followers": 239677, "Engagement_Rate": 0.1741, "Influencer_Score": 0.4645}, {"Influencer_ID": "influencer_214", "Niche": "Education", "Followers": 31790, "Engagement_Rate": 0.4571, "Influencer_Score": 0.5102}, {"Influencer_ID": "influencer_215", "Niche": "Education", "Followers": 648162, "Engagement_Rate": 0.0164, "Influencer_Score": 0.3939}, {"Influencer_ID": "influencer_216", "Niche": "Skincare", "Followers": 816721, "Engagement_Rate": 0.0092, "Influencer_Score": 0.2895}, {"Influencer_ID": "influencer_217", "Niche": "Education", "Followers": 453345, "Engagement_Rate": 0.0181, "Influencer_Score": 0.2269}, {"Influencer_ID": "influencer_218", "Niche": "Fitness", "Followers": 754074, "Engagement_Rate": 0.0287, "Influencer_Score": 0.3812}, {"Influencer_ID": "influencer_219", "Niche": "Fitness", "Followers": 492462, "Engagement_Rate": 0.0849, "Influencer_Score": 0.3269}, {"Influencer_ID": "influencer_220", "Niche": "Technology", "Followers": 544773, "Engagement_Rate": 0.0418, "Influencer_Score": 0.3291}, {"Influencer_ID": "influencer_221", "Niche": "Health", "Followers": 835914, "Engagement_Rate": 0.017, "Influencer_Score": 0.2342}, {"Influencer_ID": "influencer_222", "Niche": "Fashion", "Followers": 91188, "Engagement_Rate": 0.2204, "Influencer_Score": 0.3322}, {"Influencer_ID": "influencer_224", "Niche": "Education", "Followers": 747129, "Engagement_Rate": 0.0499, "Influencer_Score": 0.3339}, {"Influencer_ID": "influencer_225", "Niche": "Skincare", "Followers": 669795, "Engagement_Rate": 0.0205, "Influencer_Score": 0.3323}, {"Influencer_ID": "influencer_226", "Niche": "Health", "Followers": 795141, "Engagement_Rate": 0.0633, "Influencer_Score": 0.398}, {"Influencer_ID": "influencer_227", "Niche": "Fitness", "Followers": 653249, "Engagement_Rate": 0.0313, "Influencer_Score": 0.3468}, {"Influencer_ID": "influencer_228", "Niche": "Fashion", "Followers": 35355, "Engagement_Rate": 1.0733, "Influencer_Score": 0.88}, {"Influencer_ID": "influencer_229", "Niche": "Technology", "Followers": 716131, "Engagement_Rate": 0.0426, "Influencer_Score": 0.2976}, {"Influencer_ID": "influencer_230", "Niche": "Fitness", "Followers": 456015, "Engagement_Rate": 0.0119, "Influencer_Score": 0.3871}, {"Influencer_ID": "influencer_231", "Niche": "Health", "Followers": 411332, "Engagement_Rate": 0.0317, "Influencer_Score": 0.371}, {"Influencer_ID": "influencer_232", "Niche": "Technology", "Followers": 161542, "Engagement_Rate": 0.0295, "Influencer_Score": 0.3297}, {"Influencer_ID": "influencer_233", "Niche": "Skincare", "Followers": 178416, "Engagement_Rate": 0.2368, "Influencer_Score": 0.3941}, {"Influencer_ID": "influencer_235", "Niche": "Education", "Followers": 843656, "Engagement_Rate": 0.0386, "Influencer_Score": 0.3712}, {"Influencer_ID": "influencer_236", "Niche": "Health", "Followers": 568586, "Engagement_Rate": 0.0386, "Influencer_Score": 0.3952}, {"Influencer_ID": "influencer_237", "Niche": "Fashion", "Followers": 506708, "Engagement_Rate": 0.0577, "Influencer_Score": 0.3706}, {"Influencer_ID": "influencer_238", "Niche": "Technology", "Followers": 871651, "Engagement_Rate": 0.0407, "Influencer_Score": 0.3844}, {"Influencer_ID": "influencer_239", "Niche": "Fitness", "Followers": 66629, "Engagement_Rate": 0.3545, "Influencer_Score": 0.5647}, {"Influencer_ID": "influencer_241", "Niche": "Health", "Followers": 497734, "Engagement_Rate": 0.0138, "Influencer_Score": 0.2923}, {"Influencer_ID": "influencer_242", "Niche": "Skincare", "Followers": 760195, "Engagement_Rate": 0.0086, "Influencer_Score": 0.2371}, {"Influencer_ID": "influencer_243", "Niche": "Education", "Followers": 295160, "Engagement_Rate": 0.0886, "Influencer_Score": 0.3011}, {"Influencer_ID": "influencer_244", "Niche": "Education", "Followers": 553248, "Engagement_Rate": 0.0247, "Influencer_Score": 0.3868}, {"Influencer_ID": "influencer_245", "Niche": "Technology", "Followers": 825023, "Engagement_Rate": 0.0061, "Influencer_Score": 0.2996}, {"Influencer_ID": "influencer_246", "Niche": "Skincare", "Followers": 218920, "Engagement_Rate": 0.1563, "Influencer_Score": 0.4018}, {"Influencer_ID": "influencer_247", "Niche": "Health", "Followers": 894765, "Engagement_Rate": 0.0173, "Influencer_Score": 0.2464}, {"Influencer_ID": "influencer_248", "Niche": "Fashion", "Followers": 247804, "Engagement_Rate": 0.1305, "Influencer_Score": 0.3423}, {"Influencer_ID": "influencer_249", "Niche": "Skincare", "Followers": 381965, "Engagement_Rate": 0.0121, "Influencer_Score": 0.2553}, {"Influencer_ID": "influencer_250", "Niche": "Technology", "Followers": 465857, "Engagement_Rate": 0.0984, "Influencer_Score": 0.2991}, {"Influencer_ID": "influencer_251", "Niche": "Technology", "Followers": 827827, "Engagement_Rate": 0.0426, "Influencer_Score": 0.3536}, {"Influencer_ID": "influencer_253", "Niche": "Technology", "Followers": 658983, "Engagement_Rate": 0.0098, "Influencer_Score": 0.3339}, {"Influencer_ID": "influencer_256", "Niche": "Skincare", "Followers": 763574, "Engagement_Rate": 0.0268, "Influencer_Score": 0.2721}, {"Influencer_ID": "influencer_257", "Niche": "Skincare", "Followers": 133148, "Engagement_Rate": 0.2455, "Influencer_Score": 0.4673}, {"Influencer_ID": "influencer_259", "Niche": "Technology", "Followers": 491261, "Engagement_Rate": 0.0997, "Influencer_Score": 0.3478}, {"Influencer_ID": "influencer_260", "Niche": "Education", "Followers": 360540, "Engagement_Rate": 0.1296, "Influencer_Score": 0.3658}, {"Influencer_ID": "influencer_261", "Niche": "Education", "Followers": 197714, "Engagement_Rate": 0.2423, "Influencer_Score": 0.4894}, {"Influencer_ID": "influencer_262", "Niche": "Fitness", "Followers": 736899, "Engagement_Rate": 0.0365, "Influencer_Score": 0.2259}, {"Influencer_ID": "influencer_263", "Niche": "Education", "Followers": 288876, "Engagement_Rate": 0.1161, "Influencer_Score": 0.3376}, {"Influencer_ID": "influencer_265", "Niche": "Technology", "Followers": 620650, "Engagement_Rate": 0.0125, "Influencer_Score": 0.3275}, {"Influencer_ID": "influencer_266", "Niche": "Education", "Followers": 428570, "Engagement_Rate": 0.0981, "Influencer_Score": 0.3268}, {"Influencer_ID": "influencer_268", "Niche": "Fitness", "Followers": 643353, "Engagement_Rate": 0.0351, "Influencer_Score": 0.3771}, {"Influencer_ID": "influencer_269", "Niche": "Health", "Followers": 863158, "Engagement_Rate": 0.0205, "Influencer_Score": 0.2643}, {"Influencer_ID": "influencer_271", "Niche": "Skincare", "Followers": 57528, "Engagement_Rate": 0.6514, "Influencer_Score": 0.7108}, {"Influencer_ID": "influencer_273", "Niche": "Fitness", "Followers": 264214, "Engagement_Rate": 0.0883, "Influencer_Score": 0.325}, {"Influencer_ID": "influencer_274", "Niche": "Education", "Followers": 844070, "Engagement_Rate": 0.0597, "Influencer_Score": 0.3038}, {"Influencer_ID": "influencer_276", "Niche": "Technology", "Followers": 506108, "Engagement_Rate": 0.0787, "Influencer_Score": 0.3352}, {"Influencer_ID": "influencer_277", "Niche": "Education", "Followers": 639421, "Engagement_Rate": 0.0681, "Influencer_Score": 0.4088}, {"Influencer_ID": "influencer_278", "Niche": "Fitness", "Followers": 373501, "Engagement_Rate": 0.0341, "Influencer_Score": 0.3524}, {"Influencer_ID": "influencer_279", "Niche": "Education", "Followers": 729226, "Engagement_Rate": 0.0527, "Influencer_Score": 0.2436}, {"Influencer_ID": "influencer_280", "Niche": "Health", "Followers": 155159, "Engagement_Rate": 0.2291, "Influencer_Score": 0.4655}, {"Influencer_ID": "influencer_281", "Niche": "Technology", "Followers": 177502, "Engagement_Rate": 0.0378, "Influencer_Score": 0.2787}, {"Influencer_ID": "influencer_282", "Niche": "Fashion", "Followers": 160576, "Engagement_Rate": 0.0948, "Influencer_Score": 0.3769}, {"Influencer_ID": "influencer_283", "Niche": "Fashion", "Followers": 929618, "Engagement_Rate": 0.0202, "Influencer_Score": 0.3481}, {"Influencer_ID": "influencer_285", "Niche": "Education", "Followers": 891089, "Engagement_Rate": 0.0162, "Influencer_Score": 0.3017}, {"Influencer_ID": "influencer_286", "Niche": "Education", "Followers": 933479, "Engagement_Rate": 0.0514, "Influencer_Score": 0.2709}, {"Influencer_ID": "influencer_287", "Niche": "Skincare", "Followers": 16023, "Engagement_Rate": 0.9164, "Influencer_Score": 0.7618}, {"Influencer_ID": "influencer_288", "Niche": "Skincare", "Followers": 550735, "Engagement_Rate": 0.0089, "Influencer_Score": 0.2814}, {"Influencer_ID": "influencer_289", "Niche": "Skincare", "Followers": 393043, "Engagement_Rate": 0.1316, "Influencer_Score": 0.351}, {"Influencer_ID": "influencer_292", "Niche": "Education", "Followers": 910588, "Engagement_Rate": 0.0034, "Influencer_Score": 0.2701}, {"Influencer_ID": "influencer_293", "Niche": "Technology", "Followers": 165775, "Engagement_Rate": 0.0759, "Influencer_Score": 0.3615}, {"Influencer_ID": "influencer_295", "Niche": "Education", "Followers": 575715, "Engagement_Rate": 0.0142, "Influencer_Score": 0.4005}, {"Influencer_ID": "influencer_296", "Niche": "Technology", "Followers": 519723, "Engagement_Rate": 0.0892, "Influencer_Score": 0.3815}, {"Influencer_ID": "influencer_298", "Niche": "Technology", "Followers": 369167, "Engagement_Rate": 0.0464, "Influencer_Score": 0.2638}, {"Influencer_ID": "influencer_299", "Niche": "Health", "Followers": 351809, "Engagement_Rate": 0.0781, "Influencer_Score": 0.3268}, {"Influencer_ID": "influencer_300", "Niche": "Skincare", "Followers": 635075, "Engagement_Rate": 0.0563, "Influencer_Score": 0.3178}, {"Influencer_ID": "influencer_301", "Niche": "Health", "Followers": 692281, "Engagement_Rate": 0.046, "Influencer_Score": 0.3916}, {"Influencer_ID": "influencer_302", "Niche": "Education", "Followers": 300451, "Engagement_Rate": 0.0826, "Influencer_Score": 0.2496}, {"Influencer_ID": "influencer_303", "Niche": "Skincare", "Followers": 425571, "Engagement_Rate": 0.1047, "Influencer_Score": 0.3228}, {"Influencer_ID": "influencer_304", "Niche": "Education", "Followers": 132016, "Engagement_Rate": 0.3189, "Influencer_Score": 0.5873}, {"Influencer_ID": "influencer_305", "Niche": "Fashion", "Followers": 796267, "Engagement_Rate": 0.0207, "Influencer_Score": 0.3084}, {"Influencer_ID": "influencer_306", "Niche": "Fitness", "Followers": 549447, "Engagement_Rate": 0.0892, "Influencer_Score": 0.3295}, {"Influencer_ID": "influencer_307", "Niche": "Health", "Followers": 502562, "Engagement_Rate": 0.0843, "Influencer_Score": 0.2746}, {"Influencer_ID": "influencer_309", "Niche": "Fitness", "Followers": 388934, "Engagement_Rate": 0.0745, "Influencer_Score": 0.2487}, {"Influencer_ID": "influencer_310", "Niche": "Health", "Followers": 897048, "Engagement_Rate": 0.0508, "Influencer_Score": 0.3785}, {"Influencer_ID": "influencer_312", "Niche": "Fashion", "Followers": 870184, "Engagement_Rate": 0.0244, "Influencer_Score": 0.2626}, {"Influencer_ID": "influencer_313", "Niche": "Education", "Followers": 322428, "Engagement_Rate": 0.1317, "Influencer_Score": 0.415}, {"Influencer_ID": "influencer_314", "Niche": "Technology", "Followers": 324187, "Engagement_Rate": 0.1409, "Influencer_Score": 0.3045}, {"Influencer_ID": "influencer_315", "Niche": "Education", "Followers": 695907, "Engagement_Rate": 0.008, "Influencer_Score": 0.2568}, {"Influencer_ID": "influencer_316", "Niche": "Technology", "Followers": 888439, "Engagement_Rate": 0.0047, "Influencer_Score": 0.3588}, {"Influencer_ID": "influencer_317", "Niche": "Education", "Followers": 87844, "Engagement_Rate": 0.5678, "Influencer_Score": 0.7127}, {"Influencer_ID": "influencer_318", "Niche": "Health", "Followers": 556820, "Engagement_Rate": 0.0331, "Influencer_Score": 0.3398}, {"Influencer_ID": "influencer_320", "Niche": "Technology", "Followers": 127402, "Engagement_Rate": 0.1255, "Influencer_Score": 0.3073}, {"Influencer_ID": "influencer_321", "Niche": "Skincare", "Followers": 123012, "Engagement_Rate": 0.1891, "Influencer_Score": 0.3255}, {"Influencer_ID": "influencer_322", "Niche": "Education", "Followers": 443661, "Engagement_Rate": 0.084, "Influencer_Score": 0.2744}, {"Influencer_ID": "influencer_323", "Niche": "Education", "Followers": 403929, "Engagement_Rate": 0.092, "Influencer_Score": 0.2992}, {"Influencer_ID": "influencer_324", "Niche": "Technology", "Followers": 585466, "Engagement_Rate": 0.0077, "Influencer_Score": 0.2726}, {"Influencer_ID": "influencer_325", "Niche": "Skincare", "Followers": 578695, "Engagement_Rate": 0.0823, "Influencer_Score": 0.3254}, {"Influencer_ID": "influencer_326", "Niche": "Skincare", "Followers": 468556, "Engagement_Rate": 0.0511, "Influencer_Score": 0.2986}, {"Influencer_ID": "influencer_327", "Niche": "Health", "Followers": 580278, "Engagement_Rate": 0.0675, "Influencer_Score": 0.2885}, {"Influencer_ID": "influencer_328", "Niche": "Health", "Followers": 998176, "Engagement_Rate": 0.0372, "Influencer_Score": 0.3223}, {"Influencer_ID": "influencer_329", "Niche": "Health", "Followers": 134473, "Engagement_Rate": 0.3149, "Influencer_Score": 0.5529}, {"Influencer_ID": "influencer_330", "Niche": "Health", "Followers": 988049, "Engagement_Rate": 0.0406, "Influencer_Score": 0.2803}, {"Influencer_ID": "influencer_332", "Niche": "Health", "Followers": 849573, "Engagement_Rate": 0.0196, "Influencer_Score": 0.3877}, {"Influencer_ID": "influencer_333", "Niche": "Fashion", "Followers": 422009, "Engagement_Rate": 0.0317, "Influencer_Score": 0.251}, {"Influencer_ID": "influencer_334", "Niche": "Skincare", "Followers": 323714, "Engagement_Rate": 0.1012, "Influencer_Score": 0.4167}, {"Influencer_ID": "influencer_335", "Niche": "Health", "Followers": 231156, "Engagement_Rate": 0.1807, "Influencer_Score": 0.4244}, {"Influencer_ID": "influencer_336", "Niche": "Skincare", "Followers": 173964, "Engagement_Rate": 0.2276, "Influencer_Score": 0.4486}, {"Influencer_ID": "influencer_338", "Niche": "Fitness", "Followers": 66813, "Engagement_Rate": 0.2131, "Influencer_Score": 0.4279}, {"Influencer_ID": "influencer_339", "Niche": "Fashion", "Followers": 32712, "Engagement_Rate": 1.3436, "Influencer_Score": 1.0862}, {"Influencer_ID": "influencer_340", "Niche": "Health", "Followers": 629785, "Engagement_Rate": 0.0465, "Influencer_Score": 0.3359}, {"Influencer_ID": "influencer_341", "Niche": "Education", "Followers": 930919, "Engagement_Rate": 0.0567, "Influencer_Score": 0.358}, {"Influencer_ID": "influencer_342", "Niche": "Technology", "Followers": 772214, "Engagement_Rate": 0.0479, "Influencer_Score": 0.3648}, {"Influencer_ID": "influencer_343", "Niche": "Education", "Followers": 117816, "Engagement_Rate": 0.4062, "Influencer_Score": 0.5517}, {"Influencer_ID": "influencer_344", "Niche": "Fashion", "Followers": 133778, "Engagement_Rate": 0.0874, "Influencer_Score": 0.3964}, {"Influencer_ID": "influencer_345", "Niche": "Technology", "Followers": 591580, "Engagement_Rate": 0.0207, "Influencer_Score": 0.2404}, {"Influencer_ID": "influencer_347", "Niche": "Skincare", "Followers": 140230, "Engagement_Rate": 0.097, "Influencer_Score": 0.4222}, {"Influencer_ID": "influencer_348", "Niche": "Technology", "Followers": 723040, "Engagement_Rate": 0.0551, "Influencer_Score": 0.2971}, {"Influencer_ID": "influencer_349", "Niche": "Skincare", "Followers": 811741, "Engagement_Rate": 0.0091, "Influencer_Score": 0.2095}, {"Influencer_ID": "influencer_350", "Niche": "Education", "Followers": 274114, "Engagement_Rate": 0.1683, "Influencer_Score": 0.333}, {"Influencer_ID": "influencer_351", "Niche": "Education", "Followers": 339618, "Engagement_Rate": 0.1336, "Influencer_Score": 0.3241}, {"Influencer_ID": "influencer_352", "Niche": "Technology", "Followers": 837972, "Engagement_Rate": 0.0071, "Influencer_Score": 0.3963}, {"Influencer_ID": "influencer_353", "Niche": "Technology", "Followers": 156456, "Engagement_Rate": 0.1051, "Influencer_Score": 0.3791}, {"Influencer_ID": "influencer_354", "Niche": "Health", "Followers": 809449, "Engagement_Rate": 0.0593, "Influencer_Score": 0.4236}, {"Influencer_ID": "influencer_356", "Niche": "Health", "Followers": 110570, "Engagement_Rate": 0.0355, "Influencer_Score": 0.3173}, {"Influencer_ID": "influencer_357", "Niche": "Fashion", "Followers": 275846, "Engagement_Rate": 0.0312, "Influencer_Score": 0.2827}, {"Influencer_ID": "influencer_358", "Niche": "Health", "Followers": 922888, "Engagement_Rate": 0.0531, "Influencer_Score": 0.3519}, {"Influencer_ID": "influencer_359", "Niche": "Skincare", "Followers": 5404, "Engagement_Rate": 4.2855, "Influencer_Score": 2.7993}, {"Influencer_ID": "influencer_360", "Niche": "Technology", "Followers": 963447, "Engagement_Rate": 0.027, "Influencer_Score": 0.3962}, {"Influencer_ID": "influencer_361", "Niche": "Education", "Followers": 708286, "Engagement_Rate": 0.0708, "Influencer_Score": 0.4065}, {"Influencer_ID": "influencer_362", "Niche": "Fashion", "Followers": 951693, "Engagement_Rate": 0.0422, "Influencer_Score": 0.2893}, {"Influencer_ID": "influencer_363", "Niche": "Fashion", "Followers": 279907, "Engagement_Rate": 0.1154, "Influencer_Score": 0.4612}, {"Influencer_ID": "influencer_364", "Niche": "Education", "Followers": 678744, "Engagement_Rate": 0.0123, "Influencer_Score": 0.3714}, {"Influencer_ID": "influencer_365", "Niche": "Health", "Followers": 720460, "Engagement_Rate": 0.028, "Influencer_Score": 0.3488}, {"Influencer_ID": "influencer_366", "Niche": "Fashion", "Followers": 889574, "Engagement_Rate": 0.0164, "Influencer_Score": 0.2339}, {"Influencer_ID": "influencer_367", "Niche": "Skincare", "Followers": 670220, "Engagement_Rate": 0.0318, "Influencer_Score": 0.3151}, {"Influencer_ID": "influencer_368", "Niche": "Technology", "Followers": 240365, "Engagement_Rate": 0.1768, "Influencer_Score": 0.4061}, {"Influencer_ID": "influencer_369", "Niche": "Education", "Followers": 347786, "Engagement_Rate": 0.092, "Influencer_Score": 0.3032}, {"Influencer_ID": "influencer_370", "Niche": "Technology", "Followers": 55612, "Engagement_Rate": 0.1211, "Influencer_Score": 0.2887}, {"Influencer_ID": "influencer_371", "Niche": "Fashion", "Followers": 815006, "Engagement_Rate": 0.0625, "Influencer_Score": 0.3935}, {"Influencer_ID": "influencer_374", "Niche": "Skincare", "Followers": 802348, "Engagement_Rate": 0.0507, "Influencer_Score": 0.4184}, {"Influencer_ID": "influencer_375", "Niche": "Fitness", "Followers": 9809, "Engagement_Rate": 2.881, "Influencer_Score": 2.1046}, {"Influencer_ID": "influencer_376", "Niche": "Education", "Followers": 168273, "Engagement_Rate": 0.1978, "Influencer_Score": 0.3747}, {"Influencer_ID": "influencer_377", "Niche": "Fitness", "Followers": 713690, "Engagement_Rate": 0.033, "Influencer_Score": 0.3918}, {"Influencer_ID": "influencer_379", "Niche": "Fitness", "Followers": 511964, "Engagement_Rate": 0.0424, "Influencer_Score": 0.2294}, {"Influencer_ID": "influencer_380", "Niche": "Skincare", "Followers": 454613, "Engagement_Rate": 0.0239, "Influencer_Score": 0.3344}, {"Influencer_ID": "influencer_381", "Niche": "Health", "Followers": 912720, "Engagement_Rate": 0.004, "Influencer_Score": 0.2744}, {"Influencer_ID": "influencer_382", "Niche": "Fitness", "Followers": 43765, "Engagement_Rate": 1.0125, "Influencer_Score": 0.8835}, {"Influencer_ID": "influencer_383", "Niche": "Health", "Followers": 957320, "Engagement_Rate": 0.0319, "Influencer_Score": 0.3312}, {"Influencer_ID": "influencer_384", "Niche": "Fitness", "Followers": 836538, "Engagement_Rate": 0.005, "Influencer_Score": 0.243}, {"Influencer_ID": "influencer_385", "Niche": "Skincare", "Followers": 321076, "Engagement_Rate": 0.0795, "Influencer_Score": 0.2917}, {"Influencer_ID": "influencer_386", "Niche": "Fitness", "Followers": 939604, "Engagement_Rate": 0.0399, "Influencer_Score": 0.3199}, {"Influencer_ID": "influencer_388", "Niche": "Fitness", "Followers": 551237, "Engagement_Rate": 0.0049, "Influencer_Score": 0.3269}, {"Influencer_ID": "influencer_390", "Niche": "Education", "Followers": 304888, "Engagement_Rate": 0.0955, "Influencer_Score": 0.3453}, {"Influencer_ID": "influencer_391", "Niche": "Education", "Followers": 705903, "Engagement_Rate": 0.0349, "Influencer_Score": 0.257}, {"Influencer_ID": "influencer_392", "Niche": "Skincare", "Followers": 899751, "Engagement_Rate": 0.0523, "Influencer_Score": 0.2474}, {"Influencer_ID": "influencer_393", "Niche": "Health", "Followers": 97193, "Engagement_Rate": 0.2668, "Influencer_Score": 0.5161}, {"Influencer_ID": "influencer_395", "Niche": "Fitness", "Followers": 510950, "Engagement_Rate": 0.0628, "Influencer_Score": 0.2737}, {"Influencer_ID": "influencer_396", "Niche": "Fitness", "Followers": 143311, "Engagement_Rate": 0.1964, "Influencer_Score": 0.4579}, {"Influencer_ID": "influencer_397", "Niche": "Skincare", "Followers": 915886, "Engagement_Rate": 0.0235, "Influencer_Score": 0.3381}, {"Influencer_ID": "influencer_398", "Niche": "Fitness", "Followers": 805921, "Engagement_Rate": 0.0424, "Influencer_Score": 0.3534}, {"Influencer_ID": "influencer_399", "Niche": "Education", "Followers": 513153, "Engagement_Rate": 0.0811, "Influencer_Score": 0.2926}, {"Influencer_ID": "influencer_400", "Niche": "Fashion", "Followers": 194089, "Engagement_Rate": 0.261, "Influencer_Score": 0.4046}, {"Influencer_ID": "influencer_401", "Niche": "Technology", "Followers": 591165, "Engagement_Rate": 0.0547, "Influencer_Score": 0.2768}, {"Influencer_ID": "influencer_402", "Niche": "Fitness", "Followers": 441341, "Engagement_Rate": 0.0243, "Influencer_Score": 0.2506}, {"Influencer_ID": "influencer_405", "Niche": "Fashion", "Followers": 692409, "Engagement_Rate": 0.0175, "Influencer_Score": 0.3545}, {"Influencer_ID": "influencer_407", "Niche": "Education", "Followers": 965448, "Engagement_Rate": 0.0267, "Influencer_Score": 0.296}, {"Influencer_ID": "influencer_408", "Niche": "Health", "Followers": 645053, "Engagement_Rate": 0.0231, "Influencer_Score": 0.3458}, {"Influencer_ID": "influencer_409", "Niche": "Health", "Followers": 865395, "Engagement_Rate": 0.048, "Influencer_Score": 0.3008}, {"Influencer_ID": "influencer_411", "Niche": "Skincare", "Followers": 130917, "Engagement_Rate": 0.1297, "Influencer_Score": 0.3738}, {"Influencer_ID": "influencer_412", "Niche": "Technology", "Followers": 815717, "Engagement_Rate": 0.0497, "Influencer_Score": 0.2658}, {"Influencer_ID": "influencer_414", "Niche": "Fitness", "Followers": 703168, "Engagement_Rate": 0.02, "Influencer_Score": 0.404}, {"Influencer_ID": "influencer_415", "Niche": "Health", "Followers": 486680, "Engagement_Rate": 0.0978, "Influencer_Score": 0.3067}, {"Influencer_ID": "influencer_416", "Niche": "Skincare", "Followers": 976375, "Engagement_Rate": 0.019, "Influencer_Score": 0.2394}, {"Influencer_ID": "influencer_417", "Niche": "Education", "Followers": 286342, "Engagement_Rate": 0.157, "Influencer_Score": 0.3782}, {"Influencer_ID": "influencer_418", "Niche": "Fitness", "Followers": 942262, "Engagement_Rate": 0.0296, "Influencer_Score": 0.3778}, {"Influencer_ID": "influencer_419", "Niche": "Health", "Followers": 544542, "Engagement_Rate": 0.0432, "Influencer_Score": 0.3419}, {"Influencer_ID": "influencer_420", "Niche": "Fashion", "Followers": 49238, "Engagement_Rate": 0.4168, "Influencer_Score": 0.5861}, {"Influencer_ID": "influencer_422", "Niche": "Fitness", "Followers": 831196, "Engagement_Rate": 0.0566, "Influencer_Score": 0.358}, {"Influencer_ID": "influencer_424", "Niche": "Health", "Followers": 959945, "Engagement_Rate": 0.0513, "Influencer_Score": 0.3988}, {"Influencer_ID": "influencer_426", "Niche": "Technology", "Followers": 320826, "Engagement_Rate": 0.0445, "Influencer_Score": 0.2667}, {"Influencer_ID": "influencer_427", "Niche": "Fitness", "Followers": 326638, "Engagement_Rate": 0.1532, "Influencer_Score": 0.3039}, {"Influencer_ID": "influencer_428", "Niche": "Health", "Followers": 610605, "Engagement_Rate": 0.0145, "Influencer_Score": 0.2167}, {"Influencer_ID": "influencer_430", "Niche": "Skincare", "Followers": 607875, "Engagement_Rate": 0.0352, "Influencer_Score": 0.2731}, {"Influencer_ID": "influencer_432", "Niche": "Fashion", "Followers": 768185, "Engagement_Rate": 0.0127, "Influencer_Score": 0.3076}, {"Influencer_ID": "influencer_434", "Niche": "Fashion", "Followers": 733913, "Engagement_Rate": 0.0339, "Influencer_Score": 0.2483}, {"Influencer_ID": "influencer_435", "Niche": "Technology", "Followers": 667301, "Engagement_Rate": 0.0343, "Influencer_Score": 0.2446}, {"Influencer_ID": "influencer_436", "Niche": "Technology", "Followers": 555222, "Engagement_Rate": 0.066, "Influencer_Score": 0.4116}, {"Influencer_ID": "influencer_437", "Niche": "Technology", "Followers": 945890, "Engagement_Rate": 0.0155, "Influencer_Score": 0.2573}, {"Influencer_ID": "influencer_438", "Niche": "Fashion", "Followers": 785722, "Engagement_Rate": 0.0158, "Influencer_Score": 0.3415}, {"Influencer_ID": "influencer_439", "Niche": "Technology", "Followers": 460102, "Engagement_Rate": 0.0761, "Influencer_Score": 0.4097}, {"Influencer_ID": "influencer_440", "Niche": "Health", "Followers": 342889, "Engagement_Rate": 0.0716, "Influencer_Score": 0.367}, {"Influencer_ID": "influencer_441", "Niche": "Fashion", "Followers": 481467, "Engagement_Rate": 0.0747, "Influencer_Score": 0.4168}, {"Influencer_ID": "influencer_443", "Niche": "Health", "Followers": 320557, "Engagement_Rate": 0.1527, "Influencer_Score": 0.4836}, {"Influencer_ID": "influencer_444", "Niche": "Skincare", "Followers": 979304, "Engagement_Rate": 0.0227, "Influencer_Score": 0.2416}, {"Influencer_ID": "influencer_445", "Niche": "Technology", "Followers": 888671, "Engagement_Rate": 0.0163, "Influencer_Score": 0.2298}, {"Influencer_ID": "influencer_446", "Niche": "Fashion", "Followers": 309462, "Engagement_Rate": 0.1335, "Influencer_Score": 0.4121}, {"Influencer_ID": "influencer_447", "Niche": "Fitness", "Followers": 255875, "Engagement_Rate": 0.0907, "Influencer_Score": 0.4424}, {"Influencer_ID": "influencer_448", "Niche": "Technology", "Followers": 468389, "Engagement_Rate": 0.107, "Influencer_Score": 0.4242}, {"Influencer_ID": "influencer_450", "Niche": "Health", "Followers": 712689, "Engagement_Rate": 0.0287, "Influencer_Score": 0.2732}, {"Influencer_ID": "influencer_451", "Niche": "Skincare", "Followers": 258490, "Engagement_Rate": 0.1829, "Influencer_Score": 0.4977}, {"Influencer_ID": "influencer_452", "Niche": "Education", "Followers": 572376, "Engagement_Rate": 0.0125, "Influencer_Score": 0.2595}, {"Influencer_ID": "influencer_453", "Niche": "Skincare", "Followers": 252940, "Engagement_Rate": 0.0196, "Influencer_Score": 0.3678}, {"Influencer_ID": "influencer_455", "Niche": "Fitness", "Followers": 438027, "Engagement_Rate": 0.006, "Influencer_Score": 0.3036}, {"Influencer_ID": "influencer_456", "Niche": "Fitness", "Followers": 513041, "Engagement_Rate": 0.0406, "Influencer_Score": 0.3004}, {"Influencer_ID": "influencer_457", "Niche": "Fashion", "Followers": 322623, "Engagement_Rate": 0.1186, "Influencer_Score": 0.3631}, {"Influencer_ID": "influencer_458", "Niche": "Fitness", "Followers": 221464, "Engagement_Rate": 0.1989, "Influencer_Score": 0.3633}, {"Influencer_ID": "influencer_460", "Niche": "Health", "Followers": 515736, "Engagement_Rate": 0.0655, "Influencer_Score": 0.3313}, {"Influencer_ID": "influencer_461", "Niche": "Education", "Followers": 811395, "Engagement_Rate": 0.0126, "Influencer_Score": 0.3836}, {"Influencer_ID": "influencer_462", "Niche": "Technology", "Followers": 322267, "Engagement_Rate": 0.1351, "Influencer_Score": 0.3011}, {"Influencer_ID": "influencer_463", "Niche": "Fashion", "Followers": 655199, "Engagement_Rate": 0.0367, "Influencer_Score": 0.418}, {"Influencer_ID": "influencer_464", "Niche": "Education", "Followers": 893900, "Engagement_Rate": 0.0296, "Influencer_Score": 0.3057}, {"Influencer_ID": "influencer_466", "Niche": "Fitness", "Followers": 864909, "Engagement_Rate": 0.0475, "Influencer_Score": 0.2365}, {"Influencer_ID": "influencer_467", "Niche": "Education", "Followers": 805820, "Engagement_Rate": 0.0206, "Influencer_Score": 0.3603}, {"Influencer_ID": "influencer_468", "Niche": "Fitness", "Followers": 10569, "Engagement_Rate": 3.6421, "Influencer_Score": 2.5172}, {"Influencer_ID": "influencer_469", "Niche": "Health", "Followers": 599124, "Engagement_Rate": 0.0496, "Influencer_Score": 0.3898}, {"Influencer_ID": "influencer_470", "Niche": "Health", "Followers": 633861, "Engagement_Rate": 0.0629, "Influencer_Score": 0.2577}, {"Influencer_ID": "influencer_471", "Niche": "Education", "Followers": 434802, "Engagement_Rate": 0.0312, "Influencer_Score": 0.2267}, {"Influencer_ID": "influencer_472", "Niche": "Fashion", "Followers": 263090, "Engagement_Rate": 0.0576, "Influencer_Score": 0.3346}, {"Influencer_ID": "influencer_473", "Niche": "Fashion", "Followers": 672375, "Engagement_Rate": 0.0504, "Influencer_Score": 0.3062}, {"Influencer_ID": "influencer_475", "Niche": "Fashion", "Followers": 776954, "Engagement_Rate": 0.0062, "Influencer_Score": 0.4037}, {"Influencer_ID": "influencer_476", "Niche": "Fashion", "Followers": 666614, "Engagement_Rate": 0.0742, "Influencer_Score": 0.4405}, {"Influencer_ID": "influencer_477", "Niche": "Health", "Followers": 939648, "Engagement_Rate": 0.0077, "Influencer_Score": 0.3926}, {"Influencer_ID": "influencer_478", "Niche": "Fashion", "Followers": 684574, "Engagement_Rate": 0.0648, "Influencer_Score": 0.3949}, {"Influencer_ID": "influencer_480", "Niche": "Technology", "Followers": 216791, "Engagement_Rate": 0.1411, "Influencer_Score": 0.3687}, {"Influencer_ID": "influencer_481", "Niche": "Fitness", "Followers": 207846, "Engagement_Rate": 0.2437, "Influencer_Score": 0.4542}, {"Influencer_ID": "influencer_482", "Niche": "Skincare", "Followers": 666450, "Engagement_Rate": 0.0801, "Influencer_Score": 0.416}, {"Influencer_ID": "influencer_483", "Niche": "Fashion", "Followers": 671997, "Engagement_Rate": 0.0346, "Influencer_Score": 0.2328}, {"Influencer_ID": "influencer_484", "Niche": "Health", "Followers": 682775, "Engagement_Rate": 0.0064, "Influencer_Score": 0.2878}, {"Influencer_ID": "influencer_485", "Niche": "Education", "Followers": 29071, "Engagement_Rate": 0.9722, "Influencer_Score": 0.7993}, {"Influencer_ID": "influencer_486", "Niche": "Fashion", "Followers": 587531, "Engagement_Rate": 0.0884, "Influencer_Score": 0.357}, {"Influencer_ID": "influencer_487", "Niche": "Health", "Followers": 917259, "Engagement_Rate": 0.0243, "Influencer_Score": 0.3946}, {"Influencer_ID": "influencer_488", "Niche": "Technology", "Followers": 899647, "Engagement_Rate": 0.0433, "Influencer_Score": 0.382}, {"Influencer_ID": "influencer_489", "Niche": "Fashion", "Followers": 177312, "Engagement_Rate": 0.1738, "Influencer_Score": 0.3483}, {"Influencer_ID": "influencer_490", "Niche": "Education", "Followers": 262218, "Engagement_Rate": 0.1514, "Influencer_Score": 0.4868}, {"Influencer_ID": "influencer_491", "Niche": "Health", "Followers": 219879, "Engagement_Rate": 0.1306, "Influencer_Score": 0.4104}, {"Influencer_ID": "influencer_492", "Niche": "Health", "Followers": 368714, "Engagement_Rate": 0.0166, "Influencer_Score": 0.2139}, {"Influencer_ID": "influencer_493", "Niche": "Health", "Followers": 431650, "Engagement_Rate": 0.041, "Influencer_Score": 0.2766}, {"Influencer_ID": "influencer_494", "Niche": "Technology", "Followers": 336868, "Engagement_Rate": 0.111, "Influencer_Score": 0.3186}, {"Influencer_ID": "influencer_495", "Niche": "Fashion", "Followers": 906791, "Engagement_Rate": 0.0449, "Influencer_Score": 0.2389}, {"Influencer_ID": "influencer_496", "Niche": "Technology", "Followers": 867129, "Engagement_Rate": 0.0519, "Influencer_Score": 0.4231}, {"Influencer_ID": "influencer_497", "Niche": "Fitness", "Followers": 558020, "Engagement_Rate": 0.0655, "Influencer_Score": 0.3353}, {"Influencer_ID": "influencer_499", "Niche": "Fashion", "Followers": 933818, "Engagement_Rate": 0.0216, "Influencer_Score": 0.2769}, {"Influencer_ID": "influencer_500", "Niche": "Technology", "Followers": 422170, "Engagement_Rate": 0.0991, "Influencer_Score": 0.2834}];
+const TOP_DATA = [{"Influencer_ID": "influencer_41", "Niche": "Education", "Followers": 9000, "Engagement_Rate": 2.1018, "Influencer_Score": 1.5371, "Promotions_Rate": 0.3349, "Expected_Money": 7630.65}, {"Influencer_ID": "influencer_485", "Niche": "Education", "Followers": 29071, "Engagement_Rate": 0.9722, "Influencer_Score": 0.7993, "Promotions_Rate": 0.1724, "Expected_Money": 3051.86}, {"Influencer_ID": "influencer_317", "Niche": "Education", "Followers": 87844, "Engagement_Rate": 0.5678, "Influencer_Score": 0.7127, "Promotions_Rate": 0.1496, "Expected_Money": 4167.46}, {"Influencer_ID": "influencer_49", "Niche": "Education", "Followers": 43304, "Engagement_Rate": 0.4647, "Influencer_Score": 0.5948, "Promotions_Rate": 0.1184, "Expected_Money": 1110.53}, {"Influencer_ID": "influencer_304", "Niche": "Education", "Followers": 132016, "Engagement_Rate": 0.3189, "Influencer_Score": 0.5873, "Promotions_Rate": 0.127, "Expected_Money": 2460.65}, {"Influencer_ID": "influencer_339", "Niche": "Fashion", "Followers": 32712, "Engagement_Rate": 1.3436, "Influencer_Score": 1.0862, "Promotions_Rate": 0.2341, "Expected_Money": 8758.0}, {"Influencer_ID": "influencer_228", "Niche": "Fashion", "Followers": 35355, "Engagement_Rate": 1.0733, "Influencer_Score": 0.88, "Promotions_Rate": 0.1906, "Expected_Money": 4987.41}, {"Influencer_ID": "influencer_420", "Niche": "Fashion", "Followers": 49238, "Engagement_Rate": 0.4168, "Influencer_Score": 0.5861, "Promotions_Rate": 0.1157, "Expected_Money": 1090.43}, {"Influencer_ID": "influencer_21", "Niche": "Fashion", "Followers": 14540, "Engagement_Rate": 0.3992, "Influencer_Score": 0.5475, "Promotions_Rate": 0.1023, "Expected_Money": 254.74}, {"Influencer_ID": "influencer_100", "Niche": "Fashion", "Followers": 201582, "Engagement_Rate": 0.1601, "Influencer_Score": 0.492, "Promotions_Rate": 0.1188, "Expected_Money": 1477.98}, {"Influencer_ID": "influencer_142", "Niche": "Fitness", "Followers": 10486, "Engagement_Rate": 4.667, "Influencer_Score": 3.0562, "Promotions_Rate": 0.6913, "Expected_Money": 81023.25}, {"Influencer_ID": "influencer_468", "Niche": "Fitness", "Followers": 10569, "Engagement_Rate": 3.6421, "Influencer_Score": 2.5172, "Promotions_Rate": 0.5586, "Expected_Money": 42414.62}, {"Influencer_ID": "influencer_375", "Niche": "Fitness", "Followers": 9809, "Engagement_Rate": 2.881, "Influencer_Score": 2.1046, "Promotions_Rate": 0.4582, "Expected_Money": 21355.61}, {"Influencer_ID": "influencer_382", "Niche": "Fitness", "Followers": 43765, "Engagement_Rate": 1.0125, "Influencer_Score": 0.8835, "Promotions_Rate": 0.1895, "Expected_Money": 5813.96}, {"Influencer_ID": "influencer_239", "Niche": "Fitness", "Followers": 66629, "Engagement_Rate": 0.3545, "Influencer_Score": 0.5647, "Promotions_Rate": 0.1127, "Expected_Money": 1178.03}, {"Influencer_ID": "influencer_75", "Niche": "Health", "Followers": 8267, "Engagement_Rate": 5.4427, "Influencer_Score": 3.5376, "Promotions_Rate": 0.8017, "Expected_Money": 100000.0}, {"Influencer_ID": "influencer_209", "Niche": "Health", "Followers": 24870, "Engagement_Rate": 1.8556, "Influencer_Score": 1.4854, "Promotions_Rate": 0.3172, "Expected_Money": 17039.39}, {"Influencer_ID": "influencer_127", "Niche": "Health", "Followers": 84459, "Engagement_Rate": 0.5602, "Influencer_Score": 0.6961, "Promotions_Rate": 0.1462, "Expected_Money": 3773.56}, {"Influencer_ID": "influencer_71", "Niche": "Health", "Followers": 70953, "Engagement_Rate": 0.5544, "Influencer_Score": 0.5846, "Promotions_Rate": 0.1274, "Expected_Money": 2295.86}, {"Influencer_ID": "influencer_123", "Niche": "Health", "Followers": 124180, "Engagement_Rate": 0.3409, "Influencer_Score": 0.5725, "Promotions_Rate": 0.1246, "Expected_Money": 2366.17}, {"Influencer_ID": "influencer_359", "Niche": "Skincare", "Followers": 5404, "Engagement_Rate": 4.2855, "Influencer_Score": 2.7993, "Promotions_Rate": 0.6329, "Expected_Money": 32152.85}, {"Influencer_ID": "influencer_196", "Niche": "Skincare", "Followers": 18807, "Engagement_Rate": 1.8183, "Influencer_Score": 1.415, "Promotions_Rate": 0.304, "Expected_Money": 11527.45}, {"Influencer_ID": "influencer_3", "Niche": "Skincare", "Followers": 64101, "Engagement_Rate": 0.7555, "Influencer_Score": 0.7853, "Promotions_Rate": 0.1655, "Expected_Money": 4932.05}, {"Influencer_ID": "influencer_287", "Niche": "Skincare", "Followers": 16023, "Engagement_Rate": 0.9164, "Influencer_Score": 0.7618, "Promotions_Rate": 0.1614, "Expected_Money": 1414.73}, {"Influencer_ID": "influencer_271", "Niche": "Skincare", "Followers": 57528, "Engagement_Rate": 0.6514, "Influencer_Score": 0.7108, "Promotions_Rate": 0.1479, "Expected_Money": 3087.09}, {"Influencer_ID": "influencer_97", "Niche": "Technology", "Followers": 22955, "Engagement_Rate": 2.0755, "Influencer_Score": 1.5813, "Promotions_Rate": 0.3425, "Expected_Money": 20220.37}, {"Influencer_ID": "influencer_149", "Niche": "Technology", "Followers": 354652, "Engagement_Rate": 0.131, "Influencer_Score": 0.4546, "Promotions_Rate": 0.1425, "Expected_Money": 2358.16}, {"Influencer_ID": "influencer_169", "Niche": "Technology", "Followers": 94930, "Engagement_Rate": 0.2432, "Influencer_Score": 0.4459, "Promotions_Rate": 0.0954, "Expected_Money": 769.57}, {"Influencer_ID": "influencer_96", "Niche": "Technology", "Followers": 90999, "Engagement_Rate": 0.2348, "Influencer_Score": 0.4369, "Promotions_Rate": 0.0929, "Expected_Money": 679.48}, {"Influencer_ID": "influencer_198", "Niche": "Technology", "Followers": 162504, "Engagement_Rate": 0.1521, "Influencer_Score": 0.4273, "Promotions_Rate": 0.1013, "Expected_Money": 838.34}];
+const CORR = {"Followers": {"Followers": 1.0, "Avg_Likes": -0.06, "Avg_Comments": -0.0, "Engagement_Rate": -0.387, "Authenticity_Score": 0.066, "Influencer_Score": -0.37, "Promotions_Rate": 0.427}, "Avg_Likes": {"Followers": -0.06, "Avg_Likes": 1.0, "Avg_Comments": -0.016, "Engagement_Rate": 0.181, "Authenticity_Score": 0.037, "Influencer_Score": 0.185, "Promotions_Rate": 0.132}, "Avg_Comments": {"Followers": -0.0, "Avg_Likes": -0.016, "Avg_Comments": 1.0, "Engagement_Rate": 0.04, "Authenticity_Score": 0.056, "Influencer_Score": 0.049, "Promotions_Rate": 0.044}, "Engagement_Rate": {"Followers": -0.387, "Avg_Likes": 0.181, "Avg_Comments": 0.04, "Engagement_Rate": 1.0, "Authenticity_Score": -0.019, "Influencer_Score": 0.984, "Promotions_Rate": 0.663}, "Authenticity_Score": {"Followers": 0.066, "Avg_Likes": 0.037, "Avg_Comments": 0.056, "Engagement_Rate": -0.019, "Authenticity_Score": 1.0, "Influencer_Score": 0.16, "Promotions_Rate": 0.141}, "Influencer_Score": {"Followers": -0.37, "Avg_Likes": 0.185, "Avg_Comments": 0.049, "Engagement_Rate": 0.984, "Authenticity_Score": 0.16, "Influencer_Score": 1.0, "Promotions_Rate": 0.679}, "Promotions_Rate": {"Followers": 0.427, "Avg_Likes": 0.132, "Avg_Comments": 0.044, "Engagement_Rate": 0.663, "Authenticity_Score": 0.141, "Influencer_Score": 0.679, "Promotions_Rate": 1.0}};
+
+let selectedNiche = null;
+let lbFilterNiche = null;
+let lbSort = {key:null, dir:1};
+
+// ---------- HERO STATS ----------
+document.getElementById('statClean').textContent = SUMMARY.total_clean + " / " + SUMMARY.total_raw;
+document.getElementById('statEngagement').textContent = (SUMMARY.median_engagement*100).toFixed(1) + "%";
+const maxMoney = Math.max(...TOP_DATA.map(d=>d.Expected_Money));
+document.getElementById('statMax').textContent = "$" + maxMoney.toLocaleString(undefined,{maximumFractionDigits:0});
+
+// ---------- SPECTRUM BAR ----------
+function buildSpectrum(){
+  const bar = document.getElementById('spectrumBar');
+  const legend = document.getElementById('spectrumLegend');
+  const total = Object.values(NICHE_COUNTS).reduce((a,b)=>a+b,0);
+  const order = Object.keys(NICHE_COUNTS).sort((a,b)=>NICHE_COUNTS[b]-NICHE_COUNTS[a]);
+
+  bar.innerHTML = '';
+  legend.innerHTML = '';
+
+  order.forEach(niche=>{
+    const count = NICHE_COUNTS[niche];
+    const pct = (count/total*100);
+    const seg = document.createElement('div');
+    seg.className = 'spectrum-seg';
+    seg.style.width = pct + '%';
+    seg.style.background = NICHE_COLORS[niche];
+    seg.dataset.niche = niche;
+    seg.innerHTML = `<span>${niche} · ${count}</span>`;
+    seg.addEventListener('click', ()=>toggleNiche(niche));
+    bar.appendChild(seg);
+
+    const chip = document.createElement('button');
+    chip.className = 'chip';
+    chip.dataset.niche = niche;
+    chip.innerHTML = `<span class="chip-dot" style="background:${NICHE_COLORS[niche]}"></span>${niche} <span class="count">${count}</span>`;
+    chip.addEventListener('click', ()=>toggleNiche(niche));
+    legend.appendChild(chip);
+  });
+}
+
+function toggleNiche(niche){
+  selectedNiche = (selectedNiche === niche) ? null : niche;
+  refreshAll();
+}
+
+function refreshAll(){
+  // spectrum dim states
+  document.querySelectorAll('.spectrum-seg').forEach(el=>{
+    el.classList.toggle('dim', selectedNiche && el.dataset.niche !== selectedNiche);
+  });
+  document.querySelectorAll('.spectrum-legend .chip').forEach(el=>{
+    el.classList.toggle('dim', selectedNiche && el.dataset.niche !== selectedNiche);
+  });
+  document.querySelectorAll('#scatterFilters .filter-btn').forEach(el=>{
+    el.classList.toggle('active', el.dataset.niche === selectedNiche);
+  });
+  drawScatter();
+  renderLeaderboard();
+}
+
+// ---------- SCATTER ----------
+function buildScatterFilters(){
+  const wrap = document.getElementById('scatterFilters');
+  wrap.innerHTML = '';
+  const allBtn = document.createElement('button');
+  allBtn.className = 'filter-btn';
+  allBtn.textContent = 'All niches';
+  allBtn.addEventListener('click', ()=>{selectedNiche=null; refreshAll();});
+  wrap.appendChild(allBtn);
+
+  Object.keys(NICHE_COLORS).forEach(niche=>{
+    const b = document.createElement('button');
+    b.className = 'filter-btn';
+    b.dataset.niche = niche;
+    b.innerHTML = `<span class="dot" style="background:${NICHE_COLORS[niche]}"></span>${niche}`;
+    b.addEventListener('click', ()=>toggleNiche(niche));
+    wrap.appendChild(b);
+  });
+}
+
+const svgNS = "http://www.w3.org/2000/svg";
+const PAD = {l:56, r:24, t:20, b:44};
+const W = 1080, H = 460;
+const PLOT_W = W - PAD.l - PAD.r;
+const PLOT_H = H - PAD.t - PAD.b;
+
+const minF = Math.log10(Math.min(...SCATTER_DATA.map(d=>d.Followers)));
+const maxF = Math.log10(Math.max(...SCATTER_DATA.map(d=>d.Followers)));
+const maxE = Math.max(...SCATTER_DATA.map(d=>d.Engagement_Rate));
+
+function xScale(f){
+  return PAD.l + (Math.log10(f)-minF)/(maxF-minF) * PLOT_W;
+}
+function yScale(e){
+  return PAD.t + PLOT_H - (e/maxE) * PLOT_H;
+}
+function rScale(s){
+  return 3 + Math.min(s, 2.0) * 7;
+}
+
+function drawScatter(){
+  const svg = document.getElementById('scatterSvg');
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.innerHTML = '';
+
+  // gridlines (horizontal)
+  const gridVals = [0, 0.25, 0.5, 0.75, 1.0].map(p=>p*maxE);
+  gridVals.forEach(v=>{
+    const y = yScale(v);
+    const line = document.createElementNS(svgNS,'line');
+    line.setAttribute('x1', PAD.l); line.setAttribute('x2', W-PAD.r);
+    line.setAttribute('y1', y); line.setAttribute('y2', y);
+    line.setAttribute('stroke', '#E7EAF0'); line.setAttribute('stroke-width', 1);
+    svg.appendChild(line);
+    const lbl = document.createElementNS(svgNS,'text');
+    lbl.setAttribute('x', PAD.l-10); lbl.setAttribute('y', y+4);
+    lbl.setAttribute('text-anchor','end'); lbl.setAttribute('class','axis-label');
+    lbl.textContent = (v).toFixed(1);
+    svg.appendChild(lbl);
+  });
+
+  // x axis ticks (followers, log)
+  [4,5,6].forEach(exp=>{
+    const f = Math.pow(10, exp);
+    if (Math.log10(f) < minF-0.1 || Math.log10(f) > maxF+0.1) return;
+    const x = xScale(f);
+    const lbl = document.createElementNS(svgNS,'text');
+    lbl.setAttribute('x', x); lbl.setAttribute('y', H-PAD.b+22);
+    lbl.setAttribute('text-anchor','middle'); lbl.setAttribute('class','axis-label');
+    lbl.textContent = exp===4?'10K':exp===5?'100K':'1M';
+    svg.appendChild(lbl);
+  });
+
+  const axisTitleX = document.createElementNS(svgNS,'text');
+  axisTitleX.setAttribute('x', PAD.l + PLOT_W/2); axisTitleX.setAttribute('y', H-4);
+  axisTitleX.setAttribute('text-anchor','middle'); axisTitleX.setAttribute('class','axis-label');
+  axisTitleX.textContent = 'Followers (log scale) →';
+  svg.appendChild(axisTitleX);
+
+  const axisTitleY = document.createElementNS(svgNS,'text');
+  axisTitleY.setAttribute('x', -H/2); axisTitleY.setAttribute('y', 16);
+  axisTitleY.setAttribute('text-anchor','middle'); axisTitleY.setAttribute('class','axis-label');
+  axisTitleY.setAttribute('transform','rotate(-90)');
+  axisTitleY.textContent = 'Engagement rate';
+  svg.appendChild(axisTitleY);
+
+  const tooltip = document.getElementById('tooltip');
+  const data = [...SCATTER_DATA].sort((a,b)=>a.Influencer_Score-b.Influencer_Score);
+
+  data.forEach(d=>{
+    const c = document.createElementNS(svgNS,'circle');
+    c.setAttribute('cx', xScale(d.Followers));
+    c.setAttribute('cy', yScale(d.Engagement_Rate));
+    c.setAttribute('r', rScale(d.Influencer_Score));
+    c.setAttribute('fill', NICHE_COLORS[d.Niche]);
+    c.setAttribute('fill-opacity', 0.68);
+    c.setAttribute('stroke', NICHE_COLORS[d.Niche]);
+    c.setAttribute('stroke-opacity', 0.9);
+    c.classList.add('scatter-dot');
+    if (selectedNiche && d.Niche !== selectedNiche) c.classList.add('dim');
+
+    c.addEventListener('mousemove', (e)=>{
+      const rect = svg.getBoundingClientRect();
+      tooltip.style.opacity = 1;
+      tooltip.style.left = (e.clientX - rect.left + 14) + 'px';
+      tooltip.style.top = (e.clientY - rect.top - 10) + 'px';
+      tooltip.innerHTML = `${d.Influencer_ID}<br>${d.Niche}<br>${d.Followers.toLocaleString()} followers<br>engagement ${(d.Engagement_Rate*100).toFixed(1)}% · score ${d.Influencer_Score}`;
+    });
+    c.addEventListener('mouseleave', ()=>{tooltip.style.opacity = 0;});
+
+    svg.appendChild(c);
+  });
+}
+
+// ---------- CORRELATION TABLE ----------
+function buildCorrTable(){
+  const cols = Object.keys(CORR);
+  const table = document.getElementById('corrTable');
+  let thead = '<thead><tr><th></th>' + cols.map(c=>`<th>${shortLabel(c)}</th>`).join('') + '</tr></thead>';
+  let tbody = '<tbody>';
+  cols.forEach(row=>{
+    tbody += `<tr><th class="row-label">${shortLabel(row)}</th>`;
+    cols.forEach(col=>{
+      const v = CORR[col][row];
+      tbody += `<td style="background:${corrColor(v)}; color:${Math.abs(v)>0.55?'#fff':'#171923'}">${v.toFixed(2)}</td>`;
+    });
+    tbody += '</tr>';
+  });
+  tbody += '</tbody>';
+  table.innerHTML = thead + tbody;
+}
+function shortLabel(name){
+  return name.replace('_',' ');
+}
+function corrColor(v){
+  // diverging scale: negative -> indigo, positive -> coral
+  const t = Math.max(-1, Math.min(1, v));
+  if (t >= 0){
+    const a = t;
+    return `rgba(247,37,133,${0.12+a*0.75})`;
+  } else {
+    const a = -t;
+    return `rgba(67,97,238,${0.12+a*0.75})`;
+  }
+}
+
+// ---------- LEADERBOARD ----------
+function buildLbFilters(){
+  const wrap = document.getElementById('lbFilters');
+  wrap.innerHTML = '';
+  const allBtn = document.createElement('button');
+  allBtn.className = 'filter-btn active';
+  allBtn.textContent = 'All niches';
+  allBtn.dataset.niche = '';
+  allBtn.addEventListener('click', ()=>{lbFilterNiche=null; renderLeaderboard(); updateLbFilterActive();});
+  wrap.appendChild(allBtn);
+  Object.keys(NICHE_COLORS).forEach(niche=>{
+    const b = document.createElement('button');
+    b.className = 'filter-btn';
+    b.dataset.niche = niche;
+    b.innerHTML = `<span class="dot" style="background:${NICHE_COLORS[niche]}"></span>${niche}`;
+    b.addEventListener('click', ()=>{lbFilterNiche=niche; renderLeaderboard(); updateLbFilterActive();});
+    wrap.appendChild(b);
+  });
+}
+function updateLbFilterActive(){
+  document.querySelectorAll('#lbFilters .filter-btn').forEach(el=>{
+    el.classList.toggle('active', (el.dataset.niche||null) === (lbFilterNiche||''));
+  });
+}
+
+document.querySelectorAll('table.lb thead th').forEach(th=>{
+  th.addEventListener('click', ()=>{
+    const key = th.dataset.key;
+    if (lbSort.key === key) lbSort.dir *= -1; else {lbSort.key = key; lbSort.dir = key==='Influencer_ID'||key==='Niche' ? 1 : -1;}
+    renderLeaderboard();
+  });
+});
+
+function renderLeaderboard(){
+  let rows = TOP_DATA.filter(d => {
+    if (lbFilterNiche && d.Niche !== lbFilterNiche) return false;
+    if (selectedNiche && d.Niche !== selectedNiche) return false;
+    return true;
+  });
+
+  if (lbSort.key && lbSort.key !== 'rank'){
+    rows = [...rows].sort((a,b)=>{
+      const av = a[lbSort.key], bv = b[lbSort.key];
+      if (typeof av === 'string') return av.localeCompare(bv) * lbSort.dir;
+      return (av-bv) * lbSort.dir;
+    });
+  }
+
+  const tbody = document.getElementById('lbBody');
+  tbody.innerHTML = rows.map((d,i)=>`
+    <tr>
+      <td class="rank-num">${i+1}</td>
+      <td class="id-cell">${d.Influencer_ID}</td>
+      <td><span class="niche-tag"><span class="d" style="background:${NICHE_COLORS[d.Niche]}"></span>${d.Niche}</span></td>
+      <td>${d.Followers.toLocaleString()}</td>
+      <td>${(d.Engagement_Rate*100).toFixed(1)}%</td>
+      <td>${d.Influencer_Score.toFixed(3)}</td>
+      <td>${d.Promotions_Rate.toFixed(3)}</td>
+      <td class="money">$${d.Expected_Money.toLocaleString(undefined,{maximumFractionDigits:0})}</td>
+    </tr>
+  `).join('');
+}
+
+// ---------- INIT ----------
+buildSpectrum();
+buildScatterFilters();
+drawScatter();
+buildCorrTable();
+buildLbFilters();
+renderLeaderboard();
+window.addEventListener('resize', ()=>{});
+</script>
+</body>
+</html>
