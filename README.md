@@ -1,5 +1,5 @@
 # 📊 Instagram Influencer Analysis
-#live:  https://snazzy-gecko-190957.netlify.app/
+## Live https://snazzy-gecko-190957.netlify.app/
 A Python-based data analytics project that generates a synthetic Instagram influencer dataset, cleans and explores it, and ranks the top influencers per niche using a custom scoring model.
 
 ## 📌 Project Overview
