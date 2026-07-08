@@ -104,5 +104,5 @@ Instagram-Influencer-Analysis/
 
 ## 👤 Author
 
-**Yash Ram**
+**Yaswanth Ram**
 B.Tech Information Technology
